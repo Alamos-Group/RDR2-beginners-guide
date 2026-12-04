@@ -120,7 +120,7 @@ O que não faz parte da história nem libera nada necessário vai para a seção
 - Colunas conforme a largura da lista, não da janela: 2 a partir de 700 px, 3 em 1250, 4 em 1450 e 5 em 1600. Quatro etapas com foto ficam espremidas abaixo disso.
 - Etiquetas (`tag`) são pequenas, em maiúsculas e retangulares. Selos (`passo`, como "Mapa 1") são maiores e arredondados. Não deixe os dois parecidos.
 - Todo item com subitens tem o botão "Fechar" e vira uma linha só, concluído ou não. Fechado e incompleto, mostra quantas etapas faltam (ex.: 3/4). O estado fica em `S.fechado`, com a chave `i-` + id.
-- Atributos de cavalo ficam em `RDR2.cavalos` e entram no item pelo campo `atr`. Vêm logo abaixo do título, para as barras de cards vizinhos ficarem alinhadas. Nos capítulos aparecem só no cartão do mapa, porque na lista deixavam vãos.
+- Atributos de cavalo ficam em `RDR2.cavalos`, com os valores iniciais, e entram no item pelo campo `atr`. A tela soma `RDR2.ganho` e mostra o valor final, como o usuário pediu. Vêm logo abaixo do título, para as barras de cards vizinhos ficarem alinhadas. Nos capítulos aparecem só no cartão do mapa, porque na lista deixavam vãos.
 - Confira sempre o modo claro e o noturno.
 
 ## Marcações

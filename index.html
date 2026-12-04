@@ -98,7 +98,7 @@ button.sh:hover{background:#3a281e}
 .fec>:not(.row),.fec .chips,.fec .atr,.fec p,.fec .th{display:none}
 .atr{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1px 22px;margin:3px 0 5px;font-size:15px;line-height:1.25}
 .atr b{grid-column:1/-1}.atr span{display:flex;align-items:center;gap:8px;color:var(--ink2)}.atr span::before{content:attr(data-t);width:4.6em}
-.atr em{font-style:normal;font-weight:700;color:var(--ink)}.atr i{flex:1;height:7px;border-radius:4px;overflow:hidden;background:var(--bg3)}
+.atr em{font-style:normal;font-weight:700;color:var(--ink)}.atr i+em{width:1.1em;text-align:right}.atr i{flex:1;height:7px;border-radius:4px;overflow:hidden;background:var(--bg3)}
 .atr i::before{content:"";display:block;height:100%;width:calc(var(--n)*10%);border-radius:4px;background:var(--brass)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .chip{padding:1px 8px;color:var(--link);font-size:15px;max-width:100%;white-space:normal}
@@ -265,7 +265,7 @@ function mini(i, grande) {
   const k = grande ? f.find(x => !/^[a-z]-/.test(x)) || f[0] : f[0], ic = /^[a-z]-/.test(k);
   return `<button class="th${ic ? ' ic' : ''}" data-foto="${i.id}" data-k="${f.indexOf(k)}" aria-label="Ampliar imagem: ${D.legendas[k]}"><img src="${urlFoto(k, !grande)}" alt=""${D.web[k] ? ` loading="lazy" referrerpolicy="no-referrer" style="filter:${filtro(k)}"` : ' decoding="sync"'}><span>👁${f.length > 1 ? ' ' + f.length : ''}</span></button>`;
 }
-const atributos = i => (i.atr || []).map(k => { const [nome, ...a] = D.cavalos[k];
+const atributos = i => (i.atr || []).map(k => { const [nome, ...a] = D.cavalos[k].map((v, n) => v > 0 ? Math.min(10, v + D.ganho[n - 1]) : v);
   return `<div class="atr">${i.atr.length > 1 ? `<b>${nome}</b>` : ''}${['Vida', 'Fôlego', 'Velocidade', 'Aceleração'].map((t, n) => `<span data-t="${t}"><i style="--n:${a[n]}"></i><em>${a[n]}</em></span>`).join('')}<span data-t="Manejo"><em>${a[4]}</em></span></div>`; }).join('');
 function linha(i, botao = '', fec) {
   const p = pronto(i), P = i.pai, emOrdem = P && (P.rota || P.seq);

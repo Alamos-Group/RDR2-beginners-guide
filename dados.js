@@ -46,7 +46,9 @@ window.RDR2 = {
     gb: ['GTABoss', 'https://www.gtaboss.gg/red-dead/collectibles/rdr2-treasure-maps']
   },
 
-  /* nome, vida, fôlego, velocidade, aceleração (até 10) e manejo. Guia, páginas 136 a 139; os três últimos são do Bloxodes */
+  /* nome, vida, fôlego, velocidade, aceleração e manejo INICIAIS. Guia, páginas 136 a 139; os três últimos são do Bloxodes.
+     A tela mostra o valor final: inicial + ganho, até 10 (vínculo 4; melhor estribo; corridas, só na velocidade) */
+  ganho: [3, 3, 3, 2],
   cavalos: {
     arabeBranco: ['Árabe branco', 5, 5, 6, 6, 'Elite'],
     arabePreto:  ['Árabe preto', 6, 6, 6, 6, 'Elite'],
@@ -224,7 +226,7 @@ window.RDR2 = {
         { id: 'gato', r: ['am', 'ft'], t: 'Amuleto Olho de Gato', d: 'Em um cofre na ilha a oeste da Mansão Braithwaite; vá de barco. Tônicos fortificantes duram 20% mais.', pin: [5680, 3825, 'caca', 1], v: [['D', 1221], ['A', 354], ['B', 102]] },
         { id: 'tubarao', r: ['am', 'ft'], t: 'Amuleto Dente de Tubarão', d: 'Cofre nos destroços da praia, no extremo leste depois de Annesburg. Vínculo com o cavalo sobe 10% mais rápido.', pin: [7858, 1379, 'caca'], v: [['D', 1262], ['J', 89]] },
         { id: 'gaviao', t: 'Amuleto Garra de Gavião', d: 'Cofre em um acampamento destruído, junto à cachoeira congelada de Deadboot Creek, a oeste de Colter. Leve casaco. Puxar o arco gasta 30% menos fôlego.', pin: [3794, 714, 'caca'], v: [['J', 20]] },
-        { id: 'corrida', t: 'Vencer 2 corridas de cavalo aleatórias', d: 'Segundo o vídeo, a primeira melhora o vínculo e a segunda dá velocidade.', g: [224], v: [['D', 687]] },
+        { id: 'corrida', t: 'Vencer 2 corridas de cavalo aleatórias', d: 'Contra o mesmo rival. A primeira vitória melhora o vínculo; a segunda dá +1 de velocidade a todos os seus cavalos.', g: [224], v: [['D', 687]] },
         { id: 'sela', seq: 1, t: 'Sela Trilha da Pantera', g: [156, 328], v: [['D', 590], ['G', 66], ['C', 927]], sub: [
           { id: 'sela1', t: 'Salvar e caçar uma pantera perfeita', d: 'Ao sul da Mansão Braithwaite. Um tiro de rifle na cabeça.', pin: [6258, 4021, 'caca', 1], v: [['D', 631]] },
           { id: 'sela2', t: 'Vender a pele e criar a sela no armadilheiro', v: [['D', 664]] }
@@ -253,7 +255,7 @@ window.RDR2 = {
       ]
     },
     {
-      id: 's8', titulo: 'Cavalos', desc: 'Atributos iniciais, até 10. O vínculo aumenta vida e fôlego; os estribos, velocidade e aceleração. No manejo, Elite responde melhor que Padrão.',
+      id: 's8', titulo: 'Cavalos', desc: 'Atributos finais, com tudo no máximo. O vínculo 4 dá +3 de vida e de fôlego. O melhor estribo (Hooded) ou uma sela do armadilheiro dá +2 de velocidade e de aceleração. As corridas aleatórias dão +1 de velocidade.',
       itens: [
         { id: 'arabe', atr: ['arabeBranco'], t: 'Árabe branco', d: 'A noroeste do Lago Isabella. Rápido, mas medroso: evite em caçadas a predadores.', pin: [3718, 1138, 'cavalo'], g: [134], v: [['G', 220], ['D', 1323], ['C', 331]] },
         { id: 'arabepreto', atr: ['arabePreto'], t: 'Árabe preto grátis', d: 'Evento aleatório à noite em Saint Denis: um bandido assalta um casal. O cavalo deles fica parado logo à frente. Melhor que o branco.', pin: [7045, 3358, 'cavalo'], g: [137], v: [['G', 260], ['C', 421]] },
