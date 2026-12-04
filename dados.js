@@ -24,6 +24,7 @@ window.RDR2 = {
     H: { id: 'oNSG5xx--pg', nome: 'Fox Trotter fácil' },
     I: { id: 'dAQg-ZI5Gl0', nome: 'Revólver do Otis' },
     J: { id: 'a51xucCEoV0', nome: '3 amuletos' },
+    K: { id: 'ov5y7l_L5I8', nome: 'Árabe rajado' },
     R: { url: 'https://www.instagram.com/reel/DfYMZJMO3SD/', nome: 'Reel 6 barras' },
     S: { url: 'https://www.instagram.com/reel/DeVLwlVOste/', nome: 'Reel Shady Belle' },
     T: { url: 'https://www.instagram.com/reel/DfzovOHq94j/', nome: 'Reel montanha' },
@@ -244,6 +245,7 @@ window.RDR2 = {
       itens: [
         { id: 'arabe', t: 'Árabe branco', d: 'A noroeste do Lago Isabella. Rápido, mas medroso: evite em caçadas a predadores.', pin: [3718, 1138, 'cavalo'], g: [134], v: [['G', 220], ['D', 1323], ['C', 331]] },
         { id: 'arabepreto', t: 'Árabe preto grátis', d: 'Evento aleatório à noite em Saint Denis: um bandido assalta um casal. O cavalo deles fica parado logo à frente. Melhor que o branco.', pin: [7045, 3358, 'cavalo'], g: [137], v: [['G', 260], ['C', 421]] },
+        { id: 'arabeRajado', t: 'Árabe rajado distorcido grátis', d: 'Na montanha a oeste da Reserva Wapiti. Tão veloz quanto o Árabe branco, mas com menos aceleração e vida. Chegue a pé, devagar, e use o laço.', pin: [5387, 714, 'cavalo', 1], v: [['K', 14]] },
         { id: 'perlino', t: 'Andaluz perlino grátis', d: 'Cavalo de guerra, muito corajoso. Fica solto na margem do rio, perto da cachoeira Brandywine Drop. Chegue a pé, devagar, e vá acalmando. Cuidado com as emboscadas dos Murfree na estrada.', pin: [7194, 1003, 'cavalo', 1], v: [['W']] },
         { id: 'foxtrotter', t: 'Missouri Fox Trotter', opt: 1, need: 1, d: 'Rápido e corajoso. Há dois jeitos de pegar agora; basta um.', sub: [
           { id: 'mftmulher', t: 'Opção 1, mais fácil: a mulher do cavalo morto', d: 'Encontro aleatório depois do túnel, perto de Carmody Dell. Salve antes. Do segundo poste, atire nela de longe com um rifle de luneta: o evento recomeça e o cavalo pode voltar vivo. Se voltar morto, repita. Pelo guia, matar a mulher custa 20 de honra. Não dê carona a ela antes.', pin: [5795, 1896, 'cavalo'], g: [224], v: [['H', 16]] },

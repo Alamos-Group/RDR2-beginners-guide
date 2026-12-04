@@ -329,6 +329,7 @@ RDR2.web = {
   'i-bx-b6': ['equipment/valuables-satchel-f511926a3aaa926e.webp', 'Bolsa de objetos de valor', ['b6']],
   'i-bx-gato': ['trinkets-talismans/cat-eye-trinket-402bf185b0617e36.webp', 'Amuleto Olho de Gato', ['gato']],
   'i-bx-gaviao': ['trinkets-talismans/hawk-talon-trinket-59f0e3af53743323.webp', 'Amuleto Garra de Gavião', ['gaviao']],
+  'bx-rajado': ['horses/horses-arabian-warped-brindle-e45f9a3dac7f22cc.webp', 'Árabe rajado distorcido', ['arabeRajado']],
   'bx-perlino': ['horses/horses-andalusian-perlino-bac36b45f614aa92.webp', 'Andaluz perlino', ['perlino']],
   'i-bx-tubarao': ['trinkets-talismans/shark-tooth-trinket-da8a72d46b06e250.webp', 'Amuleto Dente de Tubarão', ['tubarao']],
   'bx-espada': ['weapons/broken-pirate-sword-3b77fb956e9219b6.webp', 'Espada de pirata quebrada', ['cu-espada']],
