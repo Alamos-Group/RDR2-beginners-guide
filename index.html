@@ -261,11 +261,11 @@ function mini(i, grande) {
   const k = grande ? f.find(x => !/^[a-z]-/.test(x)) || f[0] : f[0], ic = /^[a-z]-/.test(k);
   return `<button class="th${ic ? ' ic' : ''}" data-foto="${i.id}" data-k="${f.indexOf(k)}" aria-label="Ampliar imagem: ${D.legendas[k]}"><img src="${urlFoto(k, !grande)}" alt=""${D.web[k] ? ` loading="lazy" referrerpolicy="no-referrer" style="filter:${filtro(k)}"` : ' decoding="sync"'}><span>👁${f.length > 1 ? ' ' + f.length : ''}</span></button>`;
 }
-function linha(i, botao = '') {
+function linha(i, botao = '', fec) {
   const p = pronto(i), P = i.pai, emOrdem = P && (P.rota || P.seq);
   const prox = emOrdem && !p && (P.sub.find(c => !S.ok[c.id]) === i || (P.rota && P.rota.livre && i.rot !== 'Tesouro'));
   const marcas = (i.c > S.cap && i.c !== i.sec.cap && (!i.pai || i.c !== i.pai.c) ? `<span class="tag fut-t">${nomeCap(i.c)}</span>` : '') + (i.perde ? '<span class="tag perde">perdível</span>' : '') + (i.sp ? '<span class="tag">página com spoilers</span>' : '') + (prox ? `<span class="tag prox">${feitos(P) ? 'próxima etapa' : 'comece aqui'}</span>` : '');
-  return `<div class="row ${p ? 'done' : ''}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${p ? 'checked' : ''}>${mini(i)}<div><div class="tt"><label for="c-${i.id}">${i.rot ? `<span class="passo" style="background:${i.rota.rota.c}">${i.rot}</span>` : ''}${i.t}</label>${marcas}${i.opt ? '<span class="tag">opcional</span>' : ''}${i.need ? `<span class="tag">${Math.min(feitos(i), i.need)}/${i.need}</span>` : ''}</div>${i.d ? `<p>${i.d}</p>` : ''}${chips(i)}</div>${botao}</div>`;
+  return `<div class="row ${p ? 'done' : ''}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${p ? 'checked' : ''}>${mini(i)}<div><div class="tt"><label for="c-${i.id}">${i.rot ? `<span class="passo" style="background:${i.rota.rota.c}">${i.rot}</span>` : ''}${i.t}</label>${marcas}${i.opt ? '<span class="tag">opcional</span>' : ''}${i.need || (fec && !p) ? `<span class="tag">${Math.min(feitos(i), i.need || 99)}/${i.need || i.sub.length}</span>` : ''}</div>${i.d ? `<p>${i.d}</p>` : ''}${chips(i)}</div>${botao}</div>`;
 }
 const limpa = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function desenha() {
@@ -277,10 +277,10 @@ function desenha() {
     s.itens.forEach(i => {
       const subs = (i.sub || []).filter(c => passa(c) && (bate(c) || bate(i)));
       if (i.sub ? !subs.length || ((S.filtro === 'pend' || S.filtro === 'agora') && pronto(i)) : !(passa(i) && bate(i))) return;
-      /* grupo completo pode ser fechado; se deixar de estar completo, reabre */
-      const k = 'i-' + i.id; if (!pronto(i)) delete S.fechado[k];
-      const fec = !q && S.fechado[k], botao = i.sub && pronto(i) && !q ? `<button class="chip" data-fec="${k}" aria-expanded="${!fec}">${fec ? '▸ Abrir' : '▾ Fechar'}</button>` : '';
-      corpo += `<div class="it${i.sub ? ' wide' : ''}${fec ? ' fec' : ''}" id="${k}">${linha(i, botao)}${subs.length ? `<div class="${i.rota || i.seq ? 'seq' : 'sub'} n${subs.length}"${i.rota ? ` style="--c:${i.rota.c}"${i.rota.livre ? ' data-livre="1"' : ''}` : ''}>${subs.map(c => `<div id="i-${c.id}">${linha(c)}</div>`).join('')}</div>` : ''}</div>`;
+      /* todo grupo pode ser fechado, para o usuário focar em outro */
+      const k = 'i-' + i.id;
+      const fec = !q && S.fechado[k], botao = i.sub && !q ? `<button class="chip" data-fec="${k}" aria-expanded="${!fec}">${fec ? '▸ Abrir' : '▾ Fechar'}</button>` : '';
+      corpo += `<div class="it${i.sub ? ' wide' : ''}${fec ? ' fec' : ''}" id="${k}">${linha(i, botao, fec)}${subs.length ? `<div class="${i.rota || i.seq ? 'seq' : 'sub'} n${subs.length}"${i.rota ? ` style="--c:${i.rota.c}"${i.rota.livre ? ' data-livre="1"' : ''}` : ''}>${subs.map(c => `<div id="i-${c.id}">${linha(c)}</div>`).join('')}</div>` : ''}</div>`;
     });
     if (!corpo && (q || S.filtro !== 'todos')) return;
     const ab = q || !S.fechado[s.id]; let pel = '';
