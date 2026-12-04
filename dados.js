@@ -41,12 +41,14 @@ window.RDR2 = {
     lr: ['RDR2.org', 'https://www.rdr2.org/guides/landmark-of-riches-treasure-hunt/'],
     el: ['RDR2.org', 'https://www.rdr2.org/guides/elemental-trail-treasure-hunt/'],
     cm: ['RDR2.org', 'https://www.rdr2.org/guides/chick-matthews-treasure-map-guide/'],
+    de: ['RDR2.org', 'https://www.rdr2.org/guides/red-dead-redemption-2-special-edition-content-guide/'],
+    hl: ['Red Dead Wiki', 'https://reddead.fandom.com/wiki/High_and_Low_Finance'],
     tp: ['TposeGaming', 'https://tposegaming.com/rdr2-the-elemental-trail-map-1/'],
     bx: ['Bloxodes', 'https://bloxodes.com/wiki/red-dead-redemption-2/treasure-hunts'],
     gb: ['GTABoss', 'https://www.gtaboss.gg/red-dead/collectibles/rdr2-treasure-maps']
   },
 
-  /* nome, vida, fôlego, velocidade, aceleração e manejo INICIAIS. Guia, páginas 136 a 139; os três últimos são do Bloxodes.
+  /* nome, vida, fôlego, velocidade, aceleração e manejo INICIAIS. Guia, páginas 136 a 139; os quatro últimos são do Bloxodes.
      A tela mostra o valor final: inicial + ganho, até 10 (vínculo 4; melhor estribo; corridas, só na velocidade) */
   ganho: [3, 3, 3, 2],
   cavalos: {
@@ -56,7 +58,8 @@ window.RDR2 = {
     turcomeno:   ['Turcomeno', 7, 5, 6, 5, 'Padrão'],
     arabeRajado: ['Árabe rajado distorcido', 3, 5, 6, 4, 'Elite'],
     perlino:     ['Andaluz perlino', 7, 5, 3, 3, 'Padrão'],
-    buell:       ['Buell', 6, 6, 5, 5, 'Padrão']
+    buell:       ['Buell', 6, 6, 5, 5, 'Padrão'],
+    puroSangue:  ['Puro-sangue preto malhado', 3, 3, 7, 5, 'Corrida']
   },
 
   categorias: {
@@ -67,6 +70,7 @@ window.RDR2 = {
     cavalo: { nome: 'Cavalos',        icone: '🐎', cor: '#6b3fa0' },
     item:   { nome: 'Itens e tônicos', icone: '🧪', cor: '#245c8f' },
     loja:   { nome: 'Lojas',          icone: '🏪', cor: '#5b4a36' },
+    deluxe: { nome: 'Versão Deluxe',  icone: '⭐', cor: '#1f6f78' },
     curio:  { nome: 'Curiosidades',   icone: '🔎', cor: '#b03a72' }
   },
 
@@ -84,6 +88,24 @@ window.RDR2 = {
           { id: 'coldre1', t: 'Esfolar 3 veados (Mestre Caçador 1)', d: 'Um deles você já esfolou no Capítulo 1.' },
           { id: 'coldre2', t: 'Comprar o coldre no armadilheiro perto da Estação Riggs', d: 'Criação > Equipamento reforçado > Mestre Caçador. Custa $18.', pin: [4426, 2851, 'loja'], v: [['A', 724]] }
         ] }
+      ]
+    },
+    {
+      id: 'dx', titulo: 'Versão Deluxe',
+      desc: 'O que a sua edição traz a mais na história. Nas lojas ela aparece como Special ou Ultimate, e as duas têm os mesmos itens.',
+      itens: [
+        { id: 'dx-armas', r: ['de'], t: 'Três armas grátis no armeiro', d: 'Aparecem de graça no catálogo de qualquer armeiro.', pin: [4969, 1863, 'deluxe'], sub: [
+          { id: 'dx-volcanic', t: 'Pistola Volcanic', g: [293] },
+          { id: 'dx-antipragas', t: 'Carabina antipragas', g: [294] },
+          { id: 'dx-pump', t: 'Escopeta pump-action', g: [296] }
+        ] },
+        { id: 'dx-cavalo', atr: ['puroSangue'], r: ['de'], t: 'Puro-sangue preto malhado grátis', d: 'Em qualquer estábulo, depois de "Perseguido por um ego ferido". Vem com a sela Nuevo Paraiso.', pin: [4901, 1860, 'deluxe'] },
+        { id: 'dx-banco', r: ['hl'], t: 'Assalto ao banco de Rhodes', cap: 4, perde: 1, d: 'Missão "High and Low Finance". Fale com o Charles no acampamento antes de fazer "American Fathers II". Se perder, dá para jogar depois pelo menu de pausa.', pin: [6165, 3420, 'deluxe', 1], g: [183] },
+        { id: 'dx-twin', t: 'Esconderijo da gangue Del Lobo', cap: 7, d: 'Em Twin Rocks, a noroeste de Armadillo. Elimine todos e pegue o dinheiro guardado.', pin: [2219, 4033, 'deluxe'], g: [218] },
+        { id: 'dx-bonus', r: ['de'], opt: 1, t: 'Bônus que já vêm ligados', d: 'Núcleos reforçados, mais dinheiro em assaltos com a gangue e na venda de caça, e desconto nas melhorias do acampamento.' },
+        { id: 'dx-traje', r: ['de'], t: 'Traje Pistoleiro de Nuevo Paraiso', d: 'No baú ao pé da cama do Arthur, no acampamento. É só visual.' },
+        { id: 'dx-aguia', r: ['de'], t: 'Talismã Garra de Águia', d: 'No mesmo baú do traje. Olhos de Águia duram 5 segundos a mais.', g: [313] },
+        { id: 'dx-iguana', t: 'Amuleto Escama de Iguana', d: 'Já fica na bolsa, na aba de equipamentos. Você recebe 10% menos dano a cavalo.', g: [313] }
       ]
     },
     {
@@ -193,13 +215,13 @@ window.RDR2 = {
       itens: [
         { id: 'schofield', t: 'Revólver Schofield grátis', d: 'Médico de Valentine: olhe pela janela dos fundos, renda o médico e entre na sala secreta. Fuja rápido da lei.', pin: [4962, 1846, 'arma'], g: [181], v: [['E', 78], ['A', 543], ['D', 774]] },
         { id: 'lancaster', t: 'Carabina Lancaster grátis', d: 'Armeiro de Rhodes: fale com o rapaz pela janela do porão e depois renda o armeiro.', pin: [6163, 3434, 'arma'], g: [181], v: [['E', 137]] },
-        { id: 'pump', t: 'Escopeta pump-action grátis', d: 'Rancho Chez Porter. Suba a escada do quarto principal até o sótão. A família atira assim que vê você.', pin: [4877, 1156, 'arma'], g: [180], v: [['E', 335], ['D', 816], ['A', 564]] },
+        { id: 'pump', t: 'Escopeta pump-action grátis', d: 'Rancho Chez Porter. Suba a escada do quarto principal até o sótão. A família atira assim que vê você. Na versão Deluxe, também sai de graça no armeiro.', pin: [4877, 1156, 'arma'], g: [180], v: [['E', 335], ['D', 816], ['A', 564]] },
         { id: 'semiauto', t: 'Escopeta semiautomática grátis', d: 'Porão da cabana da Mama Watson. Pegue também o Elixir de Ginseng sobre a lareira.', pin: [3822, 1956, 'arma'], g: [180, 255], v: [['E', 399], ['C', 609]] },
         { id: 'eremita', t: 'Escopeta rara do eremita', d: 'Salve antes! Ele mata com um tiro, e sem o save você pode perder a arma.', pin: [7433, 1119, 'arma'], g: [229, 253], v: [['E', 222]] },
         { id: 'acaodupla', t: 'Revólver de ação dupla grátis', d: "Lonnie's Shack: espere os homens dormirem e pegue a arma embaixo da cama.", pin: [6387, 2720, 'arma'], g: [180], v: [['E', 573]] },
         { id: 'catfish', t: 'Escopeta de cano duplo (Catfish Jacksons)', opt: 1, d: 'Em cima da lareira. Modelo comum, caso não queira enfrentar o eremita.', pin: [6159, 4146, 'arma'], g: [180], v: [['C', 589]] },
         { id: 'ferrolho', t: 'Rifle de ferrolho antes da hora', d: 'Na missão "Os últimos serão os primeiros", mate o guarda da esquerda na entrada do cânion antes que ele veja você. Só funciona na primeira vez.', g: [43], v: [['D', 850], ['E', 1092], ['A', 600]] },
-        { id: 'antipragas', t: 'Carabina antipragas ($72)', d: 'Primeira compra no armeiro: preserva a pele de coelhos, guaxinins e texugos.', pin: [4969, 1863, 'loja'], g: [286], v: [['C', 837], ['F', 801]] },
+        { id: 'antipragas', t: 'Carabina antipragas ($72)', d: 'Primeira compra no armeiro: preserva a pele de coelhos, guaxinins e texugos. Na versão Deluxe é grátis.', pin: [4969, 1863, 'loja'], g: [286], v: [['C', 837], ['F', 801]] },
         { id: 'springfield', t: 'Rifle Springfield ($120)', d: 'Para animais grandes. Também no armeiro.', g: [286, 148] },
         { id: 'pistoleiros', t: 'O mais nobre dos homens, e uma mulher', d: "Fale com Theodore Levin no Keane's Saloon, em Valentine. Pegue a arma de cada duelo na hora: depois ela some.", pin: [4995, 1873, 'arma'], g: [192], v: [['E', 645], ['C', 636]], sub: [
           { id: 'billy', t: 'Billy Midnight: pistola Mauser dourada', d: 'Pergunte por ele na bilheteria da estação de Rhodes.', pin: [6093, 3416, 'arma'], g: [193], v: [['E', 705]] },

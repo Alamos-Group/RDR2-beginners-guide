@@ -120,7 +120,10 @@ RDR2.fotos = {
   'cem-rochas': ["rochas"],
   'cem-sonhos': ["apanha"],
   'cem-esconderijos': ["gangue"],
-  'cem-roubos': ["roubo"]
+  'cem-roubos': ["roubo"],
+  'dx-banco': ["banco"],
+  'dx-twin': ["gangue"],
+  'dx-bonus': ["acamp"]
 };
 
 /* animal da pele -> arquivo */
@@ -196,6 +199,7 @@ RDR2.legendas = {
   "apanha": "Apanhador de sonhos",
   "gangue": "Esconderijo de gangue",
   "roubo": "Roubo de trem",
+  "banco": "Assalto ao banco de Rhodes",
   "eremita": "Casa do eremita",
   "pesca": "Pesca",
   "peixe": "Peixes lendários",
@@ -331,6 +335,13 @@ RDR2.web = {
   'i-bx-gaviao': ['trinkets-talismans/hawk-talon-trinket-59f0e3af53743323.webp', 'Amuleto Garra de Gavião', ['gaviao']],
   'bx-rajado': ['horses/horses-arabian-warped-brindle-e45f9a3dac7f22cc.webp', 'Árabe rajado distorcido', ['arabeRajado']],
   'bx-perlino': ['horses/horses-andalusian-perlino-bac36b45f614aa92.webp', 'Andaluz perlino', ['perlino']],
+  'i-bx-volcanic': ['weapons/volcanic-pistol-f1c629ed753b9687.webp', 'Pistola Volcanic', ['dx-volcanic']],
+  'i-bx-antipragas': ['weapons/varmint-rifle-531abf1549ae0c4a.webp', 'Carabina antipragas', ['dx-antipragas']],
+  'i-bx-pump': ['weapons/pump-action-shotgun-be22dc7aeb2297e9.webp', 'Escopeta pump-action', ['dx-pump']],
+  'bx-purosangue': ['horses/horses-thoroughbred-dappled-black-d9659c5ee7609a72.webp', 'Puro-sangue preto malhado', ['dx-cavalo']],
+  'bx-nuevo': ['outfits/the-nuevo-paraiso-gunslinger-outfit-2595bc7049a31369.webp', 'Traje Pistoleiro de Nuevo Paraiso', ['dx-traje']],
+  'i-bx-aguia': ['trinkets-talismans/eagle-talon-talisman-2bb5d001b602e739.webp', 'Talismã Garra de Águia', ['dx-aguia']],
+  'i-bx-iguana': ['trinkets-talismans/iguana-scale-trinket-28c20a3ea1203a1b.webp', 'Amuleto Escama de Iguana', ['dx-iguana']],
   'i-bx-tubarao': ['trinkets-talismans/shark-tooth-trinket-da8a72d46b06e250.webp', 'Amuleto Dente de Tubarão', ['tubarao']],
   'bx-espada': ['weapons/broken-pirate-sword-3b77fb956e9219b6.webp', 'Espada de pirata quebrada', ['cu-espada']],
   'i-bx-macalister': ['cigarette-cards/americans-12-0cd3015c4ce47554.webp', 'Carta do presidente Macalister', ['cu-presos']],
@@ -364,7 +375,8 @@ RDR2.brilho = {
   'bx-trem': 2.64,
   'bx-estatuas': 1.6,
   'bx-limpany': 2.07,
-  'bx-mansao': 2.6
+  'bx-mansao': 2.6,
+  'bx-nuevo': 1.6
 };
 for (const [k, [, leg, itens, antes]] of Object.entries(RDR2.web)) {
   RDR2.legendas[k] = leg;

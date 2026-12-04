@@ -6,6 +6,17 @@ pesca
 coldre
 coldre1
 coldre2
+dx-armas
+dx-volcanic
+dx-antipragas
+dx-pump
+dx-cavalo
+dx-banco
+dx-twin
+dx-bonus
+dx-traje
+dx-aguia
+dx-iguana
 limpany
 trem
 estatuas
