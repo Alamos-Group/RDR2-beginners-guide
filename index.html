@@ -95,7 +95,11 @@ button.sh:hover{background:#3a281e}
 .it>.row label{font-size:18px}
 .row p{margin:1px 0 0;color:var(--ink2)}
 .done .tt label{text-decoration:line-through;opacity:.6}
-.fec>:not(.row),.fec .chips,.fec p,.fec .th{display:none}
+.fec>:not(.row),.fec .chips,.fec .atr,.fec p,.fec .th{display:none}
+.atr{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1px 22px;margin:3px 0 5px;font-size:15px;line-height:1.25}
+.atr b{grid-column:1/-1}.atr span{display:flex;align-items:center;gap:8px;color:var(--ink2)}.atr span::before{content:attr(data-t);width:4.6em}
+.atr em{font-style:normal;font-weight:700;color:var(--ink)}.atr i{flex:1;height:7px;border-radius:4px;overflow:hidden;background:var(--bg3)}
+.atr i::before{content:"";display:block;height:100%;width:calc(var(--n)*10%);border-radius:4px;background:var(--brass)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .chip{padding:1px 8px;color:var(--link);font-size:15px;max-width:100%;white-space:normal}
 .chip.on{background:var(--red);color:var(--on-red);border-color:var(--red)}
@@ -261,11 +265,13 @@ function mini(i, grande) {
   const k = grande ? f.find(x => !/^[a-z]-/.test(x)) || f[0] : f[0], ic = /^[a-z]-/.test(k);
   return `<button class="th${ic ? ' ic' : ''}" data-foto="${i.id}" data-k="${f.indexOf(k)}" aria-label="Ampliar imagem: ${D.legendas[k]}"><img src="${urlFoto(k, !grande)}" alt=""${D.web[k] ? ` loading="lazy" referrerpolicy="no-referrer" style="filter:${filtro(k)}"` : ' decoding="sync"'}><span>👁${f.length > 1 ? ' ' + f.length : ''}</span></button>`;
 }
+const atributos = i => (i.atr || []).map(k => { const [nome, ...a] = D.cavalos[k];
+  return `<div class="atr">${i.atr.length > 1 ? `<b>${nome}</b>` : ''}${['Vida', 'Fôlego', 'Velocidade', 'Aceleração'].map((t, n) => `<span data-t="${t}"><i style="--n:${a[n]}"></i><em>${a[n]}</em></span>`).join('')}<span data-t="Manejo"><em>${a[4]}</em></span></div>`; }).join('');
 function linha(i, botao = '', fec) {
   const p = pronto(i), P = i.pai, emOrdem = P && (P.rota || P.seq);
   const prox = emOrdem && !p && (P.sub.find(c => !S.ok[c.id]) === i || (P.rota && P.rota.livre && i.rot !== 'Tesouro'));
   const marcas = (i.c > S.cap && i.c !== i.sec.cap && (!i.pai || i.c !== i.pai.c) ? `<span class="tag fut-t">${nomeCap(i.c)}</span>` : '') + (i.perde ? '<span class="tag perde">perdível</span>' : '') + (i.sp ? '<span class="tag">página com spoilers</span>' : '') + (prox ? `<span class="tag prox">${feitos(P) ? 'próxima etapa' : 'comece aqui'}</span>` : '');
-  return `<div class="row ${p ? 'done' : ''}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${p ? 'checked' : ''}>${mini(i)}<div><div class="tt"><label for="c-${i.id}">${i.rot ? `<span class="passo" style="background:${i.rota.rota.c}">${i.rot}</span>` : ''}${i.t}</label>${marcas}${i.opt ? '<span class="tag">opcional</span>' : ''}${i.need || (fec && !p) ? `<span class="tag">${Math.min(feitos(i), i.need || 99)}/${i.need || i.sub.length}</span>` : ''}</div>${i.d ? `<p>${i.d}</p>` : ''}${chips(i)}</div>${botao}</div>`;
+  return `<div class="row ${p ? 'done' : ''}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${p ? 'checked' : ''}>${mini(i)}<div><div class="tt"><label for="c-${i.id}">${i.rot ? `<span class="passo" style="background:${i.rota.rota.c}">${i.rot}</span>` : ''}${i.t}</label>${marcas}${i.opt ? '<span class="tag">opcional</span>' : ''}${i.need || (fec && !p) ? `<span class="tag">${Math.min(feitos(i), i.need || 99)}/${i.need || i.sub.length}</span>` : ''}</div>${i.sec.cap ? '' : atributos(i)}${i.d ? `<p>${i.d}</p>` : ''}${chips(i)}</div>${botao}</div>`;
 }
 const limpa = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function desenha() {
@@ -379,7 +385,7 @@ function cartao(i) {
   pinSel = i; rotaSel = i.rot ? i.rota : null; pinta();
   const et = i.rot ? i.rota.sub.filter(c => c.pin) : [], k = et.findIndex(c => c.id === i.id), bt = (c, a) => c ? `<button class="btn" data-loc="${c.id}">${a(c.rot)}</button> ` : '';
   PINS.forEach(p => p.el.classList.toggle('sel', p === i)); const c = $('#card');
-  c.innerHTML = `${mini(i, 1)}<button class="x" aria-label="Fechar">×</button><h3>${i.rot ? i.rot + ': ' : ''}${i.t}</h3>${i.pai ? `<p><i>${i.pai.t}</i></p>` : ''}${i.d ? `<p>${i.d}</p>` : ''}${i.pin[3] && !i.varios ? '<p><i>Posição aproximada.</i></p>' : ''}${chips({ v: i.v || (i.pai || {}).v, g: i.g || (i.pai || {}).g, r: i.r || (i.pai || {}).r })}${i.rot ? `<div class="chips">${bt(et[k - 1], r => '← ' + r)}${bt(et[k + 1], r => r + ' →')}</div>` : ''}`;
+  c.innerHTML = `${mini(i, 1)}<button class="x" aria-label="Fechar">×</button><h3>${i.rot ? i.rot + ': ' : ''}${i.t}</h3>${i.pai ? `<p><i>${i.pai.t}</i></p>` : ''}${i.d ? `<p>${i.d}</p>` : ''}${i.pin[3] && !i.varios ? '<p><i>Posição aproximada.</i></p>' : ''}${atributos(i.atr ? i : i.pai || i)}${chips({ v: i.v || (i.pai || {}).v, g: i.g || (i.pai || {}).g, r: i.r || (i.pai || {}).r })}${i.rot ? `<div class="chips">${bt(et[k - 1], r => '← ' + r)}${bt(et[k + 1], r => r + ' →')}</div>` : ''}`;
   c.hidden = false; c.querySelector('.x').onclick = fechaCartao;
 }
 function vaiMapa(i) {

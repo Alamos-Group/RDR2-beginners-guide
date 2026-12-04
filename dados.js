@@ -8,6 +8,7 @@
    perde: missão perdível / sp: página do guia com spoilers
    varios: vários pontos possíveis / r: sites de referência
    opt: opcional, não conta no progresso
+   atr:  cavalos (de RDR2.cavalos) cujos atributos aparecem no item (nos capítulos, só no cartão do mapa)
    need: quantos subitens bastam para concluir o item
    extra (na seção): curiosidades, não contam no progresso geral */
 window.RDR2 = {
@@ -43,6 +44,17 @@ window.RDR2 = {
     tp: ['TposeGaming', 'https://tposegaming.com/rdr2-the-elemental-trail-map-1/'],
     bx: ['Bloxodes', 'https://bloxodes.com/wiki/red-dead-redemption-2/treasure-hunts'],
     gb: ['GTABoss', 'https://www.gtaboss.gg/red-dead/collectibles/rdr2-treasure-maps']
+  },
+
+  /* nome, vida, fôlego, velocidade, aceleração (até 10) e manejo. Guia, páginas 136 a 139; os três últimos são do Bloxodes */
+  cavalos: {
+    arabeBranco: ['Árabe branco', 5, 5, 6, 6, 'Elite'],
+    arabePreto:  ['Árabe preto', 6, 6, 6, 6, 'Elite'],
+    mft:         ['Missouri Fox Trotter', 5, 6, 7, 5, 'Padrão'],
+    turcomeno:   ['Turcomeno', 7, 5, 6, 5, 'Padrão'],
+    arabeRajado: ['Árabe rajado distorcido', 3, 5, 6, 4, 'Elite'],
+    perlino:     ['Andaluz perlino', 7, 5, 3, 3, 'Padrão'],
+    buell:       ['Buell', 6, 6, 5, 5, 'Padrão']
   },
 
   categorias: {
@@ -241,17 +253,17 @@ window.RDR2 = {
       ]
     },
     {
-      id: 's8', titulo: 'Cavalos',
+      id: 's8', titulo: 'Cavalos', desc: 'Atributos iniciais, até 10. O vínculo aumenta vida e fôlego; os estribos, velocidade e aceleração. No manejo, Elite responde melhor que Padrão.',
       itens: [
-        { id: 'arabe', t: 'Árabe branco', d: 'A noroeste do Lago Isabella. Rápido, mas medroso: evite em caçadas a predadores.', pin: [3718, 1138, 'cavalo'], g: [134], v: [['G', 220], ['D', 1323], ['C', 331]] },
-        { id: 'arabepreto', t: 'Árabe preto grátis', d: 'Evento aleatório à noite em Saint Denis: um bandido assalta um casal. O cavalo deles fica parado logo à frente. Melhor que o branco.', pin: [7045, 3358, 'cavalo'], g: [137], v: [['G', 260], ['C', 421]] },
-        { id: 'arabeRajado', t: 'Árabe rajado distorcido grátis', d: 'Na montanha a oeste da Reserva Wapiti. Tão veloz quanto o Árabe branco, mas com menos aceleração e vida. Chegue a pé, devagar, e use o laço.', pin: [5387, 714, 'cavalo', 1], v: [['K', 14]] },
-        { id: 'perlino', t: 'Andaluz perlino grátis', d: 'Cavalo de guerra, muito corajoso. Fica solto na margem do rio, perto da cachoeira Brandywine Drop. Chegue a pé, devagar, e vá acalmando. Cuidado com as emboscadas dos Murfree na estrada.', pin: [7194, 1003, 'cavalo', 1], v: [['W']] },
-        { id: 'foxtrotter', t: 'Missouri Fox Trotter', opt: 1, need: 1, d: 'Rápido e corajoso. Há dois jeitos de pegar agora; basta um.', sub: [
+        { id: 'arabe', atr: ['arabeBranco'], t: 'Árabe branco', d: 'A noroeste do Lago Isabella. Rápido, mas medroso: evite em caçadas a predadores.', pin: [3718, 1138, 'cavalo'], g: [134], v: [['G', 220], ['D', 1323], ['C', 331]] },
+        { id: 'arabepreto', atr: ['arabePreto'], t: 'Árabe preto grátis', d: 'Evento aleatório à noite em Saint Denis: um bandido assalta um casal. O cavalo deles fica parado logo à frente. Melhor que o branco.', pin: [7045, 3358, 'cavalo'], g: [137], v: [['G', 260], ['C', 421]] },
+        { id: 'arabeRajado', atr: ['arabeRajado'], t: 'Árabe rajado distorcido grátis', d: 'Na montanha a oeste da Reserva Wapiti. Tão veloz quanto o Árabe branco, mas com menos aceleração e vida. Chegue a pé, devagar, e use o laço.', pin: [5387, 714, 'cavalo', 1], v: [['K', 14]] },
+        { id: 'perlino', atr: ['perlino'], t: 'Andaluz perlino grátis', d: 'Cavalo de guerra, muito corajoso. Fica solto na margem do rio, perto da cachoeira Brandywine Drop. Chegue a pé, devagar, e vá acalmando. Cuidado com as emboscadas dos Murfree na estrada.', pin: [7194, 1003, 'cavalo', 1], v: [['W']] },
+        { id: 'foxtrotter', atr: ['mft'], t: 'Missouri Fox Trotter', opt: 1, need: 1, d: 'Rápido e corajoso. Há dois jeitos de pegar agora; basta um.', sub: [
           { id: 'mftmulher', t: 'Opção 1, mais fácil: a mulher do cavalo morto', d: 'Encontro aleatório depois do túnel, perto de Carmody Dell. Salve antes. Do segundo poste, atire nela de longe com um rifle de luneta: o evento recomeça e o cavalo pode voltar vivo. Se voltar morto, repita. Pelo guia, matar a mulher custa 20 de honra. Não dê carona a ela antes.', pin: [5795, 1896, 'cavalo'], g: [224], v: [['H', 16]] },
           { id: 'mft', t: 'Opção 2, difícil: missão do fotógrafo', d: 'Arcadia para Amadores, parte 3, perto do Rancho Emerald. O autor do vídeo levou 6 tentativas.', pin: [6250, 2040, 'cavalo', 1], g: [186], v: [['G', 331], ['D', 1349], ['C', 388]] }
         ] },
-        { id: 'estabulo', t: 'Truque: cavalo grátis do estábulo', opt: 1, d: 'Entre no estábulo com uma carroça pequena, atirando, e alimente o cavalo pelo menu até criar vínculo. Salve antes: a polícia vem atrás. O exemplo é o Turcomeno dourado de Saint Denis, que o guia só lista lá a partir do Capítulo 4.', pin: [7049, 3531, 'cavalo'], g: [137], v: [['G', 697]] }
+        { id: 'estabulo', atr: ['turcomeno'], t: 'Truque: cavalo grátis do estábulo', opt: 1, d: 'Entre no estábulo com uma carroça pequena, atirando, e alimente o cavalo pelo menu até criar vínculo. Salve antes: a polícia vem atrás. O exemplo é o Turcomeno dourado de Saint Denis, que o guia só lista lá a partir do Capítulo 4.', pin: [7049, 3531, 'cavalo'], g: [137], v: [['G', 697]] }
       ]
     },
     {
@@ -306,7 +318,7 @@ window.RDR2 = {
         { id: 'c3bem', t: 'No Good Deed', g: [187] },
         { id: 'c3hist', t: 'The Iniquities of History', g: [187] },
         { id: 'c3peixe', t: 'Peixes lendários', d: 'A busca começa neste capítulo.', g: [164] },
-        { id: 'c3turco', t: 'Turcomeno baio escuro grátis', perde: 1, d: 'Só durante a missão "Bife a Cavalo" (Horse Flesh for Dinner). No fim dela, já no receptador, alimente o cavalo pelo menu até criar vínculo. Depois volte lá para buscar.', pin: [5712, 3067, 'cavalo'], g: [62], v: [['G', 573]] },
+        { id: 'c3turco', atr: ['turcomeno'], t: 'Turcomeno baio escuro grátis', perde: 1, d: 'Só durante a missão "Bife a Cavalo" (Horse Flesh for Dinner). No fim dela, já no receptador, alimente o cavalo pelo menu até criar vínculo. Depois volte lá para buscar.', pin: [5712, 3067, 'cavalo'], g: [62], v: [['G', 573]] },
         { id: 'c3cavalo', t: 'Receptador de cavalos', d: 'Liberado em "Bife a Cavalo" (Horse Flesh for Dinner).', g: [62] }
       ]
     },
@@ -318,8 +330,8 @@ window.RDR2 = {
         { id: 'c4pai', t: 'Fatherhood and Other Dreams', perde: 1, d: 'Última chance neste capítulo.', g: [77] },
         { id: 'c4mansao', t: 'Voltar à Mansão Braithwaite: barra de ouro e broche', pin: [5931, 3764, 'ouro'], g: [265], v: [['B', 48]] },
         { id: 'c4calloway', t: 'The Noblest of Men III e IV: revólver do Calloway', d: 'Depois dos quatro pistoleiros.', g: [193], v: [['E', 757]] },
-        { id: 'c4arabe', t: 'Árabe preto e Turcomeno à venda', d: 'Estábulo de Saint Denis.', pin: [7049, 3531, 'cavalo'], g: [137] },
-        { id: 'c4mft', t: 'Missouri Fox Trotter à venda', d: 'Estábulo de Scarlett Meadows.', pin: [6078, 2592, 'cavalo'], g: [137] },
+        { id: 'c4arabe', atr: ['arabePreto', 'turcomeno'], t: 'Árabe preto e Turcomeno à venda', d: 'Estábulo de Saint Denis.', pin: [7049, 3531, 'cavalo'], g: [137] },
+        { id: 'c4mft', atr: ['mft'], t: 'Missouri Fox Trotter à venda', d: 'Estábulo de Scarlett Meadows.', pin: [6078, 2592, 'cavalo'], g: [137] },
         { id: 'c4arte', t: "The Artist's Way", g: [188] },
         { id: 'c4boy', t: 'A Bright Bouncing Boy', d: 'Rende a lanterna elétrica.', g: [188] },
         { id: 'c4saber', t: 'The Mercies of Knowledge', g: [188] },
@@ -346,7 +358,7 @@ window.RDR2 = {
         { id: 'c6amor', t: 'The Course of True Love IV e V', perde: 1, g: [100] },
         { id: 'c6agio', t: 'Money Lending and Other Sins VI e VII', perde: 1, g: [101] },
         { id: 'c6vet', t: 'The Veteran', d: "No lago O'Creagh's Run.", g: [190] },
-        { id: 'c6buell', t: 'Truque: cavalo Buell', opt: 1, d: 'Depois da primeira missão de "The Veteran", dá para pegar o cavalo dele. Atenção: o vídeo conta o fim dessa missão e fala do epílogo.', pin: [6448, 1319, 'cavalo'], g: [190], v: [['G', 908]] },
+        { id: 'c6buell', atr: ['buell'], t: 'Truque: cavalo Buell', opt: 1, d: 'Depois da primeira missão de "The Veteran", dá para pegar o cavalo dele. Atenção: o vídeo conta o fim dessa missão e fala do epílogo.', pin: [6448, 1319, 'cavalo'], g: [190], v: [['G', 908]] },
         { id: 'c6will', t: "Willard's Rest", g: [181] }
       ]
     },
