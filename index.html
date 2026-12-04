@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia RDR2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe3c8;--bg2:#e4d3b0;--bg3:#d8c49a;--ink:#14100d;--ink2:#4a3b2a;--line:#8c7456;--red:#9b1b18;--on-red:#fff;--card:#f7eed8;--brass:#a97822;--link:#7c1512}
+html.dark{--card:#18130f;--bg:#14100d;--bg2:#1e1814;--bg3:#2a211b;--ink:#efe3c8;--ink2:#c7b497;--line:#695843;--red:#b5302a;--brass:#d8a148;--link:#f0b76a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.4 "Crimson Pro",Georgia,serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.btn,.chip{border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:15px;padding:3px 10px;white-space:nowrap;display:inline-block}
+.btn:hover,.chip:hover{background:var(--bg3)}
+.btn.on{background:var(--red);color:var(--on-red);border-color:var(--red)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:8px 16px;background:var(--bg2);border-bottom:2px solid var(--line)}
+h1{font:24px/1.1 Rye,Cinzel,serif;margin:0}
+.prog{display:flex;align-items:center;gap:10px;font:15px "Special Elite",monospace}
+.bar{width:200px;height:11px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg3)}
+.bar i{display:block;height:100%;background:var(--red);width:0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center}
+.group{display:inline-flex}.group .btn{border-radius:0;margin-left:-1px}
+#busca{width:170px;padding:3px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+main{flex:1;min-height:0;display:flex}
+#mapa{width:45%;display:flex;flex-direction:column;border-right:2px solid var(--line);background:var(--bg2);padding:8px;gap:8px}
+#cats{display:flex;flex-wrap:wrap;gap:5px}
+#cats button{border:1px solid var(--ink);border-radius:4px;color:#fff;font-size:14px;padding:2px 9px}
+#cats button[aria-pressed=false]{opacity:.4}
+#vp{position:relative;flex:1;min-height:0;overflow:hidden;border:2px solid var(--line);border-radius:4px;background:#e0c49b;cursor:grab;touch-action:none;user-select:none}
+#vp.drag{cursor:grabbing}
+#img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
+html.dark #img{filter:brightness(.78)}
+.pin{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #14100d;padding:0;font-size:14px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0008}
+.pin.ap{border-style:dashed;border-color:#fff}
+.pin.mp.pulse::after{border-radius:16px}
+.pin.ok{opacity:.35;filter:grayscale(1)}
+.pin.ok.naRota{opacity:.8}
+.pin:hover,.pin.sel{z-index:5;box-shadow:0 0 0 4px #f7bc61}
+.pin.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #f7bc61;animation:p 1s ease-out 3}
+@keyframes p{to{transform:scale(2.6);opacity:0}}
+.pin.mp{width:auto;height:26px;min-width:40px;border-radius:13px;padding:0 8px 0 5px;display:flex;gap:4px;align-items:center;color:#fff;font:700 15px/1 "Crimson Pro",Georgia,serif;white-space:nowrap}
+.pin.mp span{display:none}.nomes .pin.mp span,.pin.mp.naRota span{display:inline}
+.pin.mp.mini{min-width:24px;width:24px;height:24px;padding:0;justify-content:center;margin:-12px 0 0 -12px}
+.pin.naRota{z-index:4}
+.pin.fut::before{content:attr(data-c);position:absolute;top:-9px;right:-9px;background:#14100d;color:#f7d9a0;border-radius:8px;padding:1px 5px;font:700 11px/1.2 "Crimson Pro",Georgia,serif}
+#rota{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rota polyline{fill:none;stroke-width:5;stroke-dasharray:12 8;stroke-linecap:round}
+select{font:inherit;font-size:15px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+#zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:4px;z-index:6}
+#zoom .btn{font-size:19px;min-width:40px;text-align:center}
+#card{position:absolute;left:10px;bottom:10px;max-width:min(400px,calc(100% - 80px));background:var(--bg);border:2px solid var(--brass);border-radius:4px;padding:10px 14px;z-index:7;box-shadow:0 3px 12px #0006;cursor:auto}
+#card h3{margin:0 24px 4px 0;font:700 18px/1.25 Cinzel,serif}
+#card p{margin:0 0 8px}
+#card .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:20px}
+#lista{container-type:inline-size;flex:1;min-width:0;overflow-y:auto;padding:14px 18px 60px}
+section{border:1px solid var(--line);border-radius:6px;margin-bottom:18px;background:var(--bg2);overflow:hidden}
+.sh{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:#2a1d16;color:#f3e6c8;text-align:left;padding:12px 16px 14px;font:700 20px/1.2 Cinzel,serif}
+button.sh:hover{background:#3a281e}
+.sh small{margin-left:auto;font:15px "Special Elite",monospace;color:#e0c48f}
+.sh i{position:absolute;left:0;bottom:0;height:4px;background:#d49b27}
+.sb{padding:14px}
+.sb>p{margin:0 0 10px;color:var(--ink2)}
+.grid{display:flex;flex-wrap:wrap;gap:12px}
+.grid>.it{flex:1 1 min(400px,100%);min-width:0}
+.grid>.wide{flex-basis:100%}
+.it:not(.wide)>.row{height:100%}
+.it>.row>div{display:flex;flex-direction:column;align-self:stretch}
+.it>.row>div>.chips{margin-top:auto;padding-top:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;box-shadow:0 1px 3px #0002;transition:box-shadow .15s}
+.it:hover{box-shadow:0 3px 10px #0003}
+.th{position:relative;flex:none;width:104px;height:78px;padding:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#1e1e1e;cursor:zoom-in}
+.sub .th,.seq .th{width:80px;height:60px}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;right:3px;bottom:3px;background:#14100dd9;color:#f7e6c0;border-radius:10px;padding:1px 7px;font-size:13px;line-height:1.35}
+.th:hover{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
+.done>.th{opacity:.55}
+#card .th{width:calc(100% + 28px);height:170px;margin:-10px -14px 10px;border:0;border-radius:2px 2px 0 0;display:block}
+#card .th img{object-fit:cover}#card .th.ic img{object-fit:contain}
+#card .th~.x{background:#14100dd9;color:#fff;border-radius:50%;width:28px;height:28px;line-height:1;padding:0;z-index:1}
+#fd{width:fit-content;height:fit-content;max-width:94vw;max-height:96vh}
+.th img:is([src*="/trinkets"],[src*="/cigarette"]){object-fit:contain;padding:4px 0}
+.wide>.row>.th:has([src*="satchel"]){width:64px;height:44px}.th:has([src*="satchel"]) span{display:none}
+#fc{color:inherit;font-size:14px;opacity:.8;white-space:nowrap}#fc[hidden]{display:none}
+#fd .dh{min-width:min(86vw,520px)}
+#fi{display:block;margin:auto;width:auto;height:auto;min-width:min(86vw,420px);max-width:min(92vw,1100px);max-height:80vh;object-fit:contain;background:#14100d}
+.row{display:flex;gap:10px;align-items:flex-start}
+.row>div{flex:1;min-width:0}
+.row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none;cursor:pointer}
+.row label{cursor:pointer;font-weight:600}
+.it>.row label{font-size:18px}
+.row p{margin:1px 0 0;color:var(--ink2)}
+.done .tt label{text-decoration:line-through;opacity:.6}
+.fec>:not(.row),.fec .chips,.fec p,.fec .th{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{padding:1px 8px;color:var(--link);font-size:15px;max-width:100%;white-space:normal}
+.chip.on{background:var(--red);color:var(--on-red);border-color:var(--red)}
+.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:" ▾"}.menu[open] summary::after{content:" ▴"}
+.menu[open]{flex-basis:100%}.menu[open] summary{background:var(--bg3)}
+.menu div{margin-top:4px;border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:420px}
+.menu a{display:flex;justify-content:space-between;gap:16px;padding:6px 10px;color:var(--link);text-decoration:none}
+.menu a+a{border-top:1px solid var(--line)}.menu a:hover{background:var(--bg3)}
+.sub{margin:12px 0 0 8px;padding-left:14px;border-left:2px solid var(--brass);display:grid;gap:14px 24px}
+.seq{--n:1;--seta:var(--c,var(--brass));position:relative;display:flex;flex-wrap:wrap;gap:36px 46px;margin-top:14px}
+html.dark .seq{--seta:var(--brass)}
+.seq>div{flex:1 1 calc((100% - (var(--n) - 1)*46px)/var(--n) - 1px);min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.seq>div:has(.prox){border-color:var(--seta);box-shadow:0 0 0 1px var(--seta)}
+.seq>div>.row{height:100%}.seq>div>.row>div{display:flex;flex-direction:column;align-self:stretch}
+.seq>div>.row>div>.chips{margin-top:auto;padding-top:8px}
+.seq .chip:not(.on){background:var(--card)}
+.seq>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--seta);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+@container (min-width:700px){.seq{--n:2}}
+@container (min-width:1250px){.seq.n3,.seq.n5{--n:3}}
+@container (min-width:1600px){.seq.n5{--n:5}}
+@container (min-width:1450px){.seq.n4{--n:4}}
+@container (min-width:700px){.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:900px){.sub.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:1250px){.sub{grid-template-columns:repeat(3,minmax(0,1fr))}.sub.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.sub.n4,.sub.n8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.passo{font:600 15px/22px "Crimson Pro",Georgia,serif;height:22px;border-radius:11px;padding:0 10px;display:inline-block;vertical-align:1px;white-space:nowrap}
+.tag{font:600 11px/15px "Segoe UI",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;height:17px;border:1px solid var(--line);border-radius:3px;padding:0 5px;display:inline-block;vertical-align:2px;white-space:nowrap;color:var(--ink2);margin-right:5px}
+.tag.fut-t{background:#3b2a20;color:#f7e6c0;border-color:#3b2a20}html.dark .tag.fut-t{border-color:var(--line)}
+.sh .tag.fut-t{background:none;border-color:#e0c48f;color:#e0c48f}
+.tag.perde{background:var(--red);color:var(--on-red);border-color:var(--red)}
+.tag.prox{background:#e3b457;color:#14100d;border-color:#e3b457}
+.tt label{margin-right:7px}
+.passo{color:#fff;margin-right:7px}
+.flash{animation:f 1.2s ease-out 2}
+@keyframes f{50%{box-shadow:0 0 0 5px var(--brass)}}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+td,th{border:1px solid var(--line);padding:4px 9px;text-align:left}
+textarea{width:100%;min-height:90px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
+dialog{width:min(1150px,96vw);height:96vh;max-height:none;padding:0;border:2px solid var(--brass);border-radius:4px;background:var(--bg2);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dv{display:flex;flex-direction:column;height:100%}
+.dh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.dh b{font:700 18px Cinzel,serif;margin-right:auto}
+.dp{flex:1;min-height:0;overflow:auto;text-align:center;background:#14100d}
+.dp img{width:100%;display:block;margin:auto}
+.dp.fit img{width:auto;height:100%}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14100d;color:#efe3c8;border:1px solid #a97822;border-radius:4px;padding:8px 18px;z-index:50}
+[hidden]{display:none!important}
+#abas{display:none}
+@media(max-width:1000px){
+ #abas{display:flex}#abas .btn{flex:1;border-radius:0;text-align:center;padding:8px}
+ #mapa,#lista{width:100%}#mapa{border:0}
+ body[data-aba=lista] #mapa,body[data-aba=mapa] #lista{display:none}
+ .acts{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-aba="lista">
+<header>
+  <div><h1>Guia RDR2</h1></div>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt"></span></div>
+  <div class="acts">
+    <input id="busca" type="search" placeholder="Buscar item" aria-label="Buscar item">
+    <label>Estou no <select id="cap"><option value="2">Capítulo 2</option><option value="3">Capítulo 3</option><option value="4">Capítulo 4</option><option value="5">Capítulo 5</option><option value="6">Capítulo 6</option><option value="7">Epílogo</option></select></label>
+    <span class="group" id="filtros"><button class="btn" data-f="todos">Todos</button><button class="btn" data-f="agora" title="Pendentes que já dá para fazer neste capítulo">Fazer agora</button><button class="btn" data-f="pend">Pendentes</button><button class="btn" data-f="ok">Concluídos</button></span>
+    <button class="btn" id="dobra">Recolher tudo</button>
+    <button class="btn" id="tema">Modo noturno</button>
+    <button class="btn" id="exp">Salvar backup</button>
+    <label class="btn" style="cursor:pointer">Restaurar backup<input id="imp" type="file" accept=".json" hidden></label>
+  </div>
+</header>
+<div id="abas"><button class="btn" data-a="lista">Checklist</button><button class="btn" data-a="mapa">Mapa</button></div>
+<main>
+  <div id="mapa">
+    <div id="cats"></div>
+    <div id="vp">
+      <img id="img" alt="Mapa de Red Dead Redemption 2" draggable="false">
+      <svg id="rota" aria-hidden="true"></svg>
+      <div id="pins"></div>
+      <div id="card" hidden></div>
+      <div id="zoom"><button class="btn" data-z="1.4" aria-label="Aproximar">+</button><button class="btn" data-z=".714" aria-label="Afastar">−</button><button class="btn" data-z="0" aria-label="Ver mapa inteiro" title="Ver mapa inteiro">⤢</button></div>
+    </div>
+  </div>
+  <div id="lista"></div>
+</main>
+<dialog id="dlg"><div class="dv"><div class="dh"><b id="dt"></b>
+  <button class="btn" id="da">← Anterior</button><button class="btn" id="dn">Próxima →</button><button class="btn" id="dz">Página inteira</button>
+  <a class="btn" id="dpdf" target="_blank" rel="noopener">Abrir no PDF</a><button class="btn on" id="dx">Fechar</button></div>
+  <div class="dp" id="dp"><img id="di" alt=""></div></div></dialog>
+<dialog id="fd"><div class="dh"><b id="fl"></b><a id="fc" target="_blank" rel="noreferrer" hidden>Imagem: Bloxodes</a><button class="btn" id="fa">← Anterior</button><button class="btn" id="fn">Próxima →</button><button class="btn on" id="fx" autofocus>Fechar</button></div><img id="fi" alt="" referrerpolicy="no-referrer"></dialog>
+<div id="aviso" role="status" hidden></div>
+
+<script src="dados.js"></script>
+<script src="imagens.js"></script>
+<script>
+(() => {
+'use strict';
+const D = window.RDR2, $ = s => document.querySelector(s), KEY = 'rdr2_guia_v1';
+const S = Object.assign({ ok: {}, fechado: {}, filtro: 'todos', dark: false, cats: {}, notas: '', livro: 0, cap: 2 }, ler());
+function ler() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function grava() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { aviso('Não consegui salvar. Use "Salvar backup".'); } }
+let tAviso; function aviso(m) { const a = $('#aviso'); a.textContent = m; a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, 3500); }
+const tempo = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+/* ---------- índice dos itens ---------- */
+const IT = {}, PINS = [];
+D.secoes.forEach(s => s.itens.forEach(i => { reg(i, s); (i.sub || []).forEach((c, k) => { if (i.rota) { c.rota = i; c.rot = k === i.sub.length - 1 ? 'Tesouro' : 'Mapa ' + (k + 1); } reg(c, s, i); }); }));
+function reg(i, s, pai) {
+  if (i.pele) { const p = D.peles[i.pele]; i.t = `${i.pele} (${p[0]}), pele perfeita`; i.g = [p[1]]; D.fotos[i.id] = [D.fotoPele[i.pele]]; }
+  i.sec = s; i.pai = pai; i.c = i.cap || (pai ? pai.c : s.cap) || 2; IT[i.id] = i;
+  if (i.varios) i.varios.forEach((p, k) => { const o = k ? Object.create(i) : i; o.pin = [...p, 'mapa', 1]; PINS.push(o); }); else if (i.pin) PINS.push(i);
+}
+const feitos = i => i.sub.filter(c => S.ok[c.id]).length;
+const pronto = i => i.sub ? feitos(i) >= (i.need || i.sub.length) : !!S.ok[i.id];
+const nomeCap = c => c === 7 ? 'Epílogo' : 'Cap. ' + c;
+const passa = i => S.filtro === 'todos' || (S.filtro === 'ok' ? pronto(i) : !pronto(i) && !(i.pai && i.pai.need && pronto(i.pai)) && (S.filtro === 'pend' || i.c <= S.cap));
+/* unidades de progresso: item com "need" vale uma só; opcionais não contam */
+function conta(itens, lim = 9) {
+  let n = 0, f = 0;
+  itens.forEach(i => { if (i.opt) return; (i.sub && !i.need ? i.sub : [i]).forEach(u => { if (u.c > lim) return; n++; if (pronto(u)) f++; }); });
+  return [f, n];
+}
+
+/* ---------- setas entre as etapas ---------- */
+function setas(g) {
+  let s = g.querySelector(':scope>svg');
+  if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); g.append(s); }
+  const G = g.getBoundingClientRect(), q = [...g.children].filter(e => e !== s).map(e => { const b = e.getBoundingClientRect(); return { l: b.left - G.left, r: b.right - G.left, t: b.top - G.top, b: b.bottom - G.top }; });
+  let d = '';
+  q.slice(1).forEach((b, k) => {
+    const a = q[k], mais = g.dataset.livre && k < q.length - 2;
+    if (Math.abs(a.t - b.t) < 4) {
+      const y = (a.t + a.b) / 2, m = (a.r + b.l) / 2;
+      d += mais ? `M${m - 9} ${y}h18M${m} ${y - 9}v18` : `M${a.r + 7} ${y}H${b.l - 8}m-9 -8l9 8l-9 8`;
+    } else {
+      const x = (a.l + a.r) / 2, x2 = (b.l + b.r) / 2, m = (a.b + b.t) / 2 - 3;
+      d += mais ? `M${x - 9} ${m + 3}h18M${x} ${m - 6}v18` : `M${x} ${a.b + 5}V${m}H${x2}V${b.t - 6}m-8 -8l8 8l8 -8`;
+    }
+  });
+  s.innerHTML = `<path d="${d}"/>`;
+}
+const roSeq = new ResizeObserver(e => e.forEach(x => setas(x.target)));
+
+/* ---------- lista ---------- */
+const txtRota = i => rotaSel === i ? '🧭 Ocultar rota' : '🧭 Ver rota';
+function chips(i) {
+  let h = '';
+  if (i.rota && i.sub) h += `<button class="chip${rotaSel === i ? ' on' : ''}" data-rota="${i.id}">${txtRota(i)}</button>`;
+  if (i.pin) h += `<button class="chip" data-loc="${i.id}">📍 Ver no mapa</button>`;
+  const vs = (i.v || []).map(([k, s]) => { const v = D.videos[k];
+    return { url: v.url || `https://www.youtube.com/watch?v=${v.id}&t=${s}s`, nome: v.nome, t: s == null ? '' : tempo(s) }; });
+  if (vs.length === 1) h += `<a class="chip" target="rdr2video" href="${vs[0].url}">▶ ${vs[0].t && vs[0].t + ' · '}${vs[0].nome}</a>`;
+  else if (vs.length) h += `<details class="menu" name="videos"><summary class="chip">▶ Vídeos (${vs.length})</summary><div>${vs.map((v, n) => `<a target="rdr2video" href="${v.url}">▶ Opção ${n + 1}: ${v.nome}<span>${v.t}</span></a>`).join('')}</div></details>`;
+  (i.r || []).forEach(k => h += `<a class="chip" target="rdr2site" rel="noopener" href="${D.sites[k][1]}">🔗 ${D.sites[k][0]}</a>`);
+  (i.g || []).forEach(p => h += `<button class="chip" data-pag="${p}">📖 p. ${p + S.livro}</button>`);
+  return h && `<div class="chips">${h}</div>`;
+}
+const urlFoto = (k, mini) => D.web[k] ? D.webBase + D.web[k][0] : `imagens/${mini ? 'mini/' : ''}${k}.webp`;
+const filtro = k => D.brilho[k] ? `brightness(${D.brilho[k]})${/Mapa|Map/.test(D.legendas[k]) ? ' contrast(1.5)' : ''}` : '';
+function mini(i, grande) {
+  const f = D.fotos[i.id]; if (!f) return '';
+  const k = grande ? f.find(x => !/^[a-z]-/.test(x)) || f[0] : f[0], ic = /^[a-z]-/.test(k);
+  return `<button class="th${ic ? ' ic' : ''}" data-foto="${i.id}" data-k="${f.indexOf(k)}" aria-label="Ampliar imagem: ${D.legendas[k]}"><img src="${urlFoto(k, !grande)}" alt=""${D.web[k] ? ` loading="lazy" referrerpolicy="no-referrer" style="filter:${filtro(k)}"` : ' decoding="sync"'}><span>👁${f.length > 1 ? ' ' + f.length : ''}</span></button>`;
+}
+function linha(i, botao = '') {
+  const p = pronto(i), P = i.pai, emOrdem = P && (P.rota || P.seq);
+  const prox = emOrdem && !p && (P.sub.find(c => !S.ok[c.id]) === i || (P.rota && P.rota.livre && i.rot !== 'Tesouro'));
+  const marcas = (i.c > S.cap && i.c !== i.sec.cap && (!i.pai || i.c !== i.pai.c) ? `<span class="tag fut-t">${nomeCap(i.c)}</span>` : '') + (i.perde ? '<span class="tag perde">perdível</span>' : '') + (i.sp ? '<span class="tag">página com spoilers</span>' : '') + (prox ? `<span class="tag prox">${feitos(P) ? 'próxima etapa' : 'comece aqui'}</span>` : '');
+  return `<div class="row ${p ? 'done' : ''}"><input type="checkbox" id="c-${i.id}" data-id="${i.id}" ${p ? 'checked' : ''}>${mini(i)}<div><div class="tt"><label for="c-${i.id}">${i.rot ? `<span class="passo" style="background:${i.rota.rota.c}">${i.rot}</span>` : ''}${i.t}</label>${marcas}${i.opt ? '<span class="tag">opcional</span>' : ''}${i.need ? `<span class="tag">${Math.min(feitos(i), i.need)}/${i.need}</span>` : ''}</div>${i.d ? `<p>${i.d}</p>` : ''}${chips(i)}</div>${botao}</div>`;
+}
+const limpa = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function desenha() {
+  const q = limpa($('#busca').value.trim()), L = $('#lista'), y = L.scrollTop;
+  const bate = i => !q || limpa(i.t + ' ' + (i.d || '')).includes(q);
+  let h = '';
+  D.secoes.forEach(s => {
+    const [f, n] = conta(s.itens); let corpo = '';
+    s.itens.forEach(i => {
+      const subs = (i.sub || []).filter(c => passa(c) && (bate(c) || bate(i)));
+      if (i.sub ? !subs.length || ((S.filtro === 'pend' || S.filtro === 'agora') && pronto(i)) : !(passa(i) && bate(i))) return;
+      /* grupo completo pode ser fechado; se deixar de estar completo, reabre */
+      const k = 'i-' + i.id; if (!pronto(i)) delete S.fechado[k];
+      const fec = !q && S.fechado[k], botao = i.sub && pronto(i) && !q ? `<button class="chip" data-fec="${k}" aria-expanded="${!fec}">${fec ? '▸ Abrir' : '▾ Fechar'}</button>` : '';
+      corpo += `<div class="it${i.sub ? ' wide' : ''}${fec ? ' fec' : ''}" id="${k}">${linha(i, botao)}${subs.length ? `<div class="${i.rota || i.seq ? 'seq' : 'sub'} n${subs.length}"${i.rota ? ` style="--c:${i.rota.c}"${i.rota.livre ? ' data-livre="1"' : ''}` : ''}>${subs.map(c => `<div id="i-${c.id}">${linha(c)}</div>`).join('')}</div>` : ''}</div>`;
+    });
+    if (!corpo && (q || S.filtro !== 'todos')) return;
+    const ab = q || !S.fechado[s.id]; let pel = '';
+    if (s.peles) {
+      const r = {}; s.itens.forEach(i => i.sub.forEach(c => { if (c.pele && !S.ok[c.id]) r[c.pele] = (r[c.pele] || 0) + 1; }));
+      const t = Object.entries(r).map(([k, v]) => `${v}× ${k}`); pel = `<p><b>Peles que faltam:</b> ${t.length ? t.join(', ') : 'nenhuma!'}</p>`;
+    }
+    h += `<section><button class="sh" data-sec="${s.id}" aria-expanded="${!!ab}"><span>${ab ? '▾' : '▸'}</span>${s.titulo}${s.cap > S.cap ? '<span class="tag fut-t">próximo</span>' : ''}<small>${f}/${n}</small><i style="width:${n ? f / n * 100 : 0}%"></i></button>${ab ? `<div class="sb">${s.desc ? `<p>${s.desc}</p>` : ''}${pel}${s.v ? chips(s).replace('class="chips"', 'class="chips" style="margin:0 0 10px"') : ''}<div class="grid">${corpo}</div></div>` : ''}</section>`;
+  });
+  if (!h) h = '<p>Nenhum item encontrado com esse filtro.</p>';
+  if (!q) h += `<section><div class="sh">Qual arma usar na caça</div><div class="sb"><table><tr><th>Porte</th><th>Animais</th><th>Melhor opção</th></tr>${D.caca.armas.map(a => `<tr><td>${a.join('</td><td>')}</td></tr>`).join('')}</table>
+    ${chips({ g: [147, 148], v: [['F', 760]] })}<ul>${D.caca.dicas.map(d => `<li>${d[0]} <a class="chip" target="rdr2video" href="https://www.youtube.com/watch?v=${D.videos.F.id}&t=${d[1]}s">▶ ${tempo(d[1])}</a></li>`).join('')}</ul></div></section>
+    <section><div class="sh">Anotações e ajustes</div><div class="sb"><textarea id="notas" aria-label="Anotações" placeholder="Escreva o que quiser lembrar"></textarea>
+    <p style="margin-top:10px"><label>Diferença de páginas do livro em português: <input id="livro" type="number" style="width:70px;background:var(--bg);border:1px solid var(--line)" value="${S.livro}"></label> Se o livro não bater com o PDF, informe quantas páginas somar.</p>
+    <button class="btn" id="zera">Apagar todas as marcações</button></div></section>`;
+  L.innerHTML = h; L.scrollTop = y;
+  L.querySelectorAll('input[data-id]').forEach(c => { const i = IT[c.dataset.id]; if (i.sub && !pronto(i) && feitos(i)) c.indeterminate = true; });
+  roSeq.disconnect(); L.querySelectorAll('.seq').forEach(g => roSeq.observe(g));
+  if ($('#notas')) $('#notas').value = S.notas;
+  const tudo = D.secoes.filter(s => !s.extra).flatMap(s => s.itens), [f, n] = conta(tudo, S.cap), [ft, nt] = conta(tudo), pc = Math.round(f / n * 100);
+  $('#pb').style.width = pc + '%'; $('#pt').textContent = S.cap === 7 ? `${f} de ${n} (${pc}%)` : `Até o Cap. ${S.cap}: ${f} de ${n} · Total: ${ft} de ${nt}`; $('#cap').value = S.cap;
+  document.querySelectorAll('#filtros .btn').forEach(b => b.classList.toggle('on', b.dataset.f === S.filtro));
+  $('#dobra').textContent = D.secoes.every(s => S.fechado[s.id]) ? 'Expandir tudo' : 'Recolher tudo';
+  document.documentElement.classList.toggle('dark', S.dark); $('#tema').textContent = S.dark ? 'Modo claro' : 'Modo noturno';
+  PINS.forEach(i => { i.el.classList.toggle('ok', pronto(i)); i.el.classList.toggle('fut', i.c > S.cap); i.el.dataset.c = i.c === 7 ? 'Ep' : 'C' + i.c; });
+  pinta();
+}
+function marca(i, v) { if (i.sub) i.sub.forEach(c => S.ok[c.id] = v); else S.ok[i.id] = v; grava(); desenha(); }
+
+$('#lista').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.id) { marca(IT[t.dataset.id], t.checked); const n = document.getElementById(t.id); if (n) n.focus({ preventScroll: true }); }
+  if (t.id === 'livro') { S.livro = parseInt(t.value, 10) || 0; grava(); desenha(); }
+});
+$('#lista').addEventListener('input', e => { if (e.target.id === 'notas') { S.notas = e.target.value; grava(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.foto) verFoto(D.fotos[d.foto], +d.k);
+  else if (d.loc) vaiMapa(IT[d.loc]);
+  else if (d.rota) rotaSel === IT[d.rota] ? fechaCartao() : verRota(IT[d.rota]);
+  else if (d.pag) abre(+d.pag);
+  else if (d.sec) { S.fechado[d.sec] = !S.fechado[d.sec]; grava(); desenha(); }
+  else if (d.fec) { S.fechado[d.fec] = !S.fechado[d.fec]; grava(); desenha(); document.querySelector(`[data-fec="${d.fec}"]`)?.focus({ preventScroll: true }); }
+  else if (d.f) { S.filtro = d.f; grava(); desenha(); }
+  else if (d.a) { document.body.dataset.aba = d.a; pinta(); }
+  else if (d.item) vaiItem(IT[d.item]);
+  else if (b.id === 'zera') { if (b.dataset.c) { S.ok = {}; grava(); desenha(); aviso('Marcações apagadas.'); } else { b.dataset.c = 1; b.textContent = 'Clique de novo para confirmar'; } }
+});
+$('#busca').addEventListener('input', desenha);
+$('#cap').onchange = e => { S.cap = +e.target.value; grava(); desenha(); };
+$('#dobra').onclick = () => { const v = !D.secoes.every(s => S.fechado[s.id]); D.secoes.forEach(s => S.fechado[s.id] = v); grava(); desenha(); };
+$('#tema').onclick = () => { S.dark = !S.dark; grava(); desenha(); };
+$('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'backup-guia-rdr2.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+$('#imp').onchange = async e => {
+  try { const j = JSON.parse(await e.target.files[0].text()); if (!j || typeof j.ok !== 'object' || !j.ok) throw 0;
+    S.ok = {}; Object.keys(IT).forEach(k => { if (j.ok[k] === true) S.ok[k] = true; });
+    S.notas = String(j.notas || ''); S.livro = parseInt(j.livro, 10) || 0; S.cap = Math.min(7, Math.max(2, parseInt(j.cap, 10) || 2)); grava(); desenha(); aviso('Backup restaurado.');
+  } catch { aviso('Esse arquivo não é um backup deste guia.'); } e.target.value = '';
+};
+
+/* ---------- mapa ---------- */
+const vp = $('#vp'), img = $('#img'), W = D.mapa.w, H = D.mapa.h; let z = .2, mx = 0, my = 0, tam = null, rotaSel = null, pinSel = null;
+img.width = W; img.height = H; img.src = D.mapa.src; img.onerror = () => aviso('Não encontrei a imagem do mapa na pasta "mapa".');
+const minimo = () => Math.min(vp.clientWidth / W, vp.clientHeight / H);
+PINS.sort((a, b) => !!a.rota - !!b.rota);
+PINS.forEach((i, k) => { i.dx = 30 * PINS.slice(0, k).filter(o => Math.hypot(o.pin[0] - i.pin[0], o.pin[1] - i.pin[1]) < 25).length; });
+PINS.forEach(i => { const [x, y, c, ap] = i.pin, b = document.createElement('button'); b.className = 'pin' + (ap ? ' ap' : ''); b.style.background = D.categorias[c].cor; b.textContent = D.categorias[c].icone; b.title = i.rot ? `${i.rota.rota.n}, ${i.rot}: ${i.t}` : i.t; b.setAttribute('aria-label', b.title); if (i.rot) { b.classList.add('mp'); b.style.background = i.rota.rota.c; b.innerHTML = `${i.rot === 'Tesouro' ? '💰' : '🗺️ ' + i.rot.slice(5)}<span>${i.rota.rota.n}</span>`; if (i.varios) { b.classList.add('mini'); b.textContent = i.rot.slice(5); } } b.onclick = () => { cartao(i); vaiItem(i); }; i.el = b; $('#pins').append(b); });
+let rotaBtn = null;
+function pinta() {
+  if (rotaBtn !== rotaSel) { rotaBtn = rotaSel; document.querySelectorAll('#lista [data-rota]').forEach(b => { const i = IT[b.dataset.rota]; b.textContent = txtRota(i); b.classList.toggle('on', i === rotaSel); }); }
+  if (!vp.clientWidth) return;
+  if (!tam) { tam = 1; z = Math.max(minimo(), .2); centra(5150, 2350); return; }
+  mx = Math.min(vp.clientWidth / 2, Math.max(vp.clientWidth / 2 - W * z, mx)); my = Math.min(vp.clientHeight / 2, Math.max(vp.clientHeight / 2 - H * z, my));
+  img.style.transform = `translate(${mx}px,${my}px) scale(${z})`;
+  PINS.forEach(i => { const r = rotaSel && i.rota === rotaSel; i.el.hidden = !r && i !== pinSel && (S.cats[i.pin[2]] === false || !passa(i)); i.el.classList.toggle('naRota', !!r); i.el.style.transform = `translate(${mx + i.pin[0] * z + i.dx}px,${my + i.pin[1] * z}px)`; });
+  vp.classList.toggle('nomes', z >= .42);
+  $('#rota').innerHTML = rotaSel ? `<polyline stroke="${rotaSel.rota.c}" points="${rotaSel.sub.filter(c => c.pin && !c.varios).map(c => `${mx + c.pin[0] * z},${my + c.pin[1] * z}`).join(' ')}"/>` : '';
+}
+function centra(x, y) { mx = vp.clientWidth / 2 - x * z; my = vp.clientHeight / 2 - y * z; pinta(); }
+function zoom(f, cx = vp.clientWidth / 2, cy = vp.clientHeight / 2) { const n = Math.min(2, Math.max(minimo(), z * f)); mx = cx - (cx - mx) * n / z; my = cy - (cy - my) * n / z; z = n; pinta(); }
+vp.addEventListener('wheel', e => { e.preventDefault(); const r = vp.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+let arr = null;
+vp.addEventListener('pointerdown', e => { if (e.target.closest('button,a,#card')) return; arr = [e.clientX - mx, e.clientY - my]; vp.setPointerCapture(e.pointerId); vp.classList.add('drag'); });
+vp.addEventListener('pointermove', e => { if (arr) { mx = e.clientX - arr[0]; my = e.clientY - arr[1]; pinta(); } });
+['pointerup', 'pointercancel'].forEach(t => vp.addEventListener(t, () => { arr = null; vp.classList.remove('drag'); }));
+$('#zoom').onclick = e => { const f = e.target.dataset.z; if (f === '0') { z = minimo(); centra(W / 2, H / 2); } else if (f) zoom(+f); };
+new ResizeObserver(pinta).observe(vp);
+function verRota(i) {
+  document.body.dataset.aba = 'mapa'; if (!tam) pinta(); const p = i.sub.filter(c => c.pin).flatMap(c => c.varios || [c.pin]), xs = p.map(a => a[0]), ys = p.map(a => a[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  $('#card').hidden = true; PINS.forEach(q => q.el.classList.remove('sel')); pinSel = null; rotaSel = i;
+  z = Math.max(minimo(), Math.min(.8, (vp.clientWidth - 260) / (x1 - x0 + 1), (vp.clientHeight - 120) / (y1 - y0 + 1))); centra((x0 + x1) / 2, (y0 + y1) / 2);
+}
+function fechaCartao() { $('#card').hidden = true; PINS.forEach(p => p.el.classList.remove('sel')); pinSel = rotaSel = null; pinta(); }
+function cartao(i) {
+  pinSel = i; rotaSel = i.rot ? i.rota : null; pinta();
+  const et = i.rot ? i.rota.sub.filter(c => c.pin) : [], k = et.findIndex(c => c.id === i.id), bt = (c, a) => c ? `<button class="btn" data-loc="${c.id}">${a(c.rot)}</button> ` : '';
+  PINS.forEach(p => p.el.classList.toggle('sel', p === i)); const c = $('#card');
+  c.innerHTML = `${mini(i, 1)}<button class="x" aria-label="Fechar">×</button><h3>${i.rot ? i.rot + ': ' : ''}${i.t}</h3>${i.pai ? `<p><i>${i.pai.t}</i></p>` : ''}${i.d ? `<p>${i.d}</p>` : ''}${i.pin[3] && !i.varios ? '<p><i>Posição aproximada.</i></p>' : ''}${chips({ v: i.v || (i.pai || {}).v, g: i.g || (i.pai || {}).g, r: i.r || (i.pai || {}).r })}${i.rot ? `<div class="chips">${bt(et[k - 1], r => '← ' + r)}${bt(et[k + 1], r => r + ' →')}</div>` : ''}`;
+  c.hidden = false; c.querySelector('.x').onclick = fechaCartao;
+}
+function vaiMapa(i) {
+  document.body.dataset.aba = 'mapa'; if (S.cats[i.pin[2]] === false) { S.cats[i.pin[2]] = true; grava(); botoes(); }
+  if (i.varios) { verRota({ sub: [i], rota: i.rota.rota }); cartao(i); return; }
+  if (!tam) pinta(); z = Math.max(z, .65); centra(i.pin[0], i.pin[1]); cartao(i); i.el.classList.remove('pulse'); void i.el.offsetWidth; i.el.classList.add('pulse');
+}
+function vaiItem(i) {
+  if (innerWidth <= 1000) return;
+  if (!document.getElementById('i-' + i.id)) { S.filtro = 'todos'; $('#busca').value = ''; }
+  S.fechado[i.sec.id] = S.fechado['i-' + (i.pai || i).id] = false; desenha(); const el = document.getElementById('i-' + i.id);
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500);
+}
+function botoes() {
+  $('#cats').innerHTML = Object.entries(D.categorias).map(([k, c]) => `<button data-cat="${k}" aria-pressed="${S.cats[k] !== false}" style="background:${c.cor}">${c.icone} ${c.nome}</button>`).join('');
+}
+$('#cats').onclick = e => { const k = e.target.dataset.cat; if (k) { S.cats[k] = S.cats[k] === false; grava(); botoes(); pinta(); } };
+
+/* ---------- imagens ---------- */
+document.addEventListener('error', e => {
+  const b = e.target.closest?.('.th'); if (!b) return;
+  const f = D.fotos[b.dataset.foto], j = f.findIndex(k => !D.web[k]);
+  if (j < 0 || +b.dataset.k === j) return b.remove();
+  b.dataset.k = j; e.target.style.filter = ''; e.target.src = urlFoto(f[j], 1);
+}, true);
+let fotos = [], fk = 0; const fd = $('#fd');
+function verFoto(f, k) {
+  fotos = f; fk = (k + f.length) % f.length; const n = f[fk];
+  $('#fi').src = urlFoto(n); $('#fi').style.filter = filtro(n); $('#fi').alt = $('#fl').textContent = D.legendas[n];
+  $('#fc').hidden = !D.web[n]; if (D.web[n]) $('#fc').href = 'https://bloxodes.com/wiki/red-dead-redemption-2/' + D.web[n][0].split('/')[0];
+  $('#fa').hidden = $('#fn').hidden = f.length < 2; if (!fd.open) fd.showModal();
+}
+$('#fa').onclick = () => verFoto(fotos, fk - 1); $('#fn').onclick = () => verFoto(fotos, fk + 1); $('#fx').onclick = $('#fi').onclick = () => fd.close();
+fd.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') verFoto(fotos, fk - 1); if (e.key === 'ArrowRight') verFoto(fotos, fk + 1); });
+fd.addEventListener('click', e => { if (e.target === fd) fd.close(); });
+
+/* ---------- guia ---------- */
+let pg = 2; const dlg = $('#dlg');
+function abre(p) {
+  pg = Math.min(355, Math.max(2, p)); $('#di').src = `guia-paginas/p${String(pg).padStart(3, '0')}.webp`; $('#di').alt = `Página ${pg} do guia`;
+  $('#dt').textContent = `Guia oficial, página ${pg + S.livro}`; $('#dpdf').href = `e-book-guia-EN/guide_RDR2.pdf#page=${Math.floor(pg / 2) + 1}`;
+  $('#dp').scrollTop = 0; if (!dlg.open) dlg.showModal();
+}
+$('#da').onclick = () => abre(pg - 1); $('#dn').onclick = () => abre(pg + 1); $('#dx').onclick = () => dlg.close();
+$('#dz').onclick = () => { const f = $('#dp').classList.toggle('fit'); $('#dz').textContent = f ? 'Ampliar' : 'Página inteira'; };
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') abre(pg - 1); if (e.key === 'ArrowRight') abre(pg + 1); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+botoes(); desenha(); pinta();
+})();
+</script>
+</body>
+</html>

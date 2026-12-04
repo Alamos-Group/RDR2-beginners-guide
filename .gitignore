@@ -1,0 +1,16 @@
+# Livro oficial: fica só no Google Drive
+e-book-guia-EN/
+guia-paginas/
+
+# Uso pessoal: marcações de progresso e conversa com o Claude
+backup/
+historico/
+ferramentas/ultimo-envio.txt
+
+# Arquivos do computador
+.claude/
+desktop.ini
+Thumbs.db
+__pycache__/
+*.tmp
+~$*
