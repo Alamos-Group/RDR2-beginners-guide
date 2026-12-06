@@ -45,7 +45,9 @@ window.RDR2 = {
     hl: ['Red Dead Wiki', 'https://reddead.fandom.com/wiki/High_and_Low_Finance'],
     tp: ['TposeGaming', 'https://tposegaming.com/rdr2-the-elemental-trail-map-1/'],
     bx: ['Bloxodes', 'https://bloxodes.com/wiki/red-dead-redemption-2/treasure-hunts'],
-    gb: ['GTABoss', 'https://www.gtaboss.gg/red-dead/collectibles/rdr2-treasure-maps']
+    gb: ['GTABoss', 'https://www.gtaboss.gg/red-dead/collectibles/rdr2-treasure-maps'],
+    pp: ['PowerPyx: trapaças', 'https://www.powerpyx.com/red-dead-redemption-2-cheats/'],
+    pg: ['PCGamesN: trapaças', 'https://www.pcgamesn.com/red-dead-redemption-2/rdr2-cheats-pc']
   },
 
   /* nome, vida, fôlego, velocidade, aceleração e manejo INICIAIS. Guia, páginas 136 a 139; os quatro últimos são do Bloxodes.
@@ -71,6 +73,8 @@ window.RDR2 = {
     item:   { nome: 'Itens e tônicos', icone: '🧪', cor: '#245c8f' },
     loja:   { nome: 'Lojas',          icone: '🏪', cor: '#5b4a36' },
     deluxe: { nome: 'Versão Deluxe',  icone: '⭐', cor: '#1f6f78' },
+    receita: { nome: 'Receitas',      icone: '📜', cor: '#5e7d1e' },
+    trapaca: { nome: 'Trapaças',      icone: '🃏', cor: '#3b3b3b' },
     curio:  { nome: 'Curiosidades',   icone: '🔎', cor: '#b03a72' }
   },
 
@@ -300,6 +304,27 @@ window.RDR2 = {
       ]
     },
     {
+      id: 'rc', titulo: 'Receitas para fabricar',
+      desc: 'Cada panfleto ensina uma receita. No mapa ele sai de graça; o receptador também vende, a partir da missão indicada. As outras receitas o Arthur já ganha no começo do Capítulo 2. Lista completa nas páginas 319 a 321 do guia.',
+      itens: [
+        { id: 'rc-flechaveneno', t: 'Flecha envenenada', d: 'No baú logo fora da Mysterious Hill Home, a nordeste da Estação Bacchus. O receptador vende desde o Capítulo 2.', pin: [5727, 1085, 'receita'], g: [251, 321] },
+        { id: 'rc-machadinha', t: 'Machadinha teleguiada', d: 'No baú dentro da Flattened Cabin, ao sul de Moonstone Pond. O receptador vende desde o Capítulo 2.', pin: [6108, 1586, 'receita'], g: [251, 321] },
+        { id: 'rc-amargo', t: 'Amargo especial', d: 'No baú entre os caixotes espalhados no chão, logo ao sul da represa de Owanjila. O receptador vende desde o Capítulo 2.', pin: [3491, 2912, 'receita'], g: [262, 319] },
+        { id: 'rc-fogo', t: 'Garrafa incendiária volátil', d: 'No baú do acampamento abandonado na floresta queimada, a noroeste de Horseshoe Overlook. Receptador: depois de "Pouring Forth Oil".', pin: [4982, 2366, 'receita'], g: [257, 321] },
+        { id: 'rc-estimulante', t: 'Estimulante especial para cavalo', d: 'No baú debaixo da mesa, na casa mais ao sul do povoado queimado, a sudoeste de Horseshoe Overlook. Receptador: depois de "Pouring Forth Oil".', pin: [4920, 2562, 'receita'], g: [257, 319] },
+        { id: 'rc-remedio', t: 'Remédio especial para cavalo', d: 'No baú do canto sudeste do Forte Brennand, a sudoeste de Van Horn. Receptador: depois de "Pouring Forth Oil".', pin: [7017, 2240, 'receita'], g: [258, 321] },
+        { id: 'rc-chumbo', t: 'Chumbo incendiário de escopeta', d: 'Debaixo de uma tábua do piso da cabana em ruínas de Copperhead Landing. Receptador: depois de "Pouring Forth Oil".', pin: [7329, 2636, 'receita'], g: [260, 321] },
+        { id: 'rc-faca', t: 'Faca de arremesso envenenada', d: 'Debaixo de uma tábua do piso do barraco comprido, no nordeste de Saint Denis. Receptador: depois de "Pouring Forth Oil".', pin: [7263, 3204, 'receita'], g: [267, 321] },
+        { id: 'rc-cura', t: 'Cura de vida especial', d: 'No baú do andaime da Face in the Cliff, ao norte de Moonstone Pond. Também é recompensa de "No Good Deed". Receptador: depois de "American Distillation".', pin: [6118, 1481, 'receita'], g: [251, 319] },
+        { id: 'rc-dinamite', t: 'Dinamite volátil', d: 'Em Hani\'s Bethel, no baú debaixo da carroça quebrada, logo ao norte do laguinho. Receptador: depois de "American Distillation".', pin: [6273, 1842, 'receita'], g: [251, 321] },
+        { id: 'rc-oleo', t: 'Óleo de cobra especial', d: 'Debaixo de uma tábua do piso do barraquinho junto à ferrovia, no lado leste de Eris Field. Receptador: depois de "American Distillation".', pin: [6267, 2806, 'receita'], g: [258, 319] },
+        { id: 'rc-reanimador', t: 'Reanimador especial para cavalo', d: 'Dentro de um toco de árvore a leste de Mattock Pond, no meio do caminho até o Rancho Hill Haven. Receptador: depois de "American Distillation".', pin: [6171, 3128, 'receita'], g: [265, 319] },
+        { id: 'rc-flechadinamite', t: 'Flecha de dinamite', d: 'No baú ao pé da pontezinha de madeira, no extremo sul da Reserva Wapiti. Receptador: depois de "A Short Walk in a Pretty Town".', pin: [5511, 839, 'receita'], g: [243, 321] },
+        { id: 'rc-tonico', t: 'Tônico milagroso especial', d: 'No baú ao lado da barraca manchada de sangue, no platô rochoso a noroeste do Monte Shann, perto da crista. Receptador: depois de "A Short Walk in a Pretty Town".', pin: [3488, 2163, 'receita'], g: [255, 319] },
+        { id: 'rc-balote', t: 'Balote explosivo de escopeta', cap: 7, d: 'No baú logo fora da casa queimada do alquimista, junto à ferrovia entre Gaptooth Ridge e Cholla Springs. Fica em New Austin, onde o Arthur não pode ir. Antes do epílogo, compre no receptador depois de "A Short Walk in a Pretty Town".', pin: [1379, 4328, 'receita'], g: [269, 321] }
+      ]
+    },
+    {
       id: 'sl', titulo: 'Animais lendários',
       desc: 'Cada um rende material para um amuleto. O Cervo e o Carneiro estão em "Amuletos e sela".', g: [162, 313], v: [],
       itens: [
@@ -409,6 +434,32 @@ window.RDR2 = {
         { id: 'cem-vinculo', t: 'Vínculo nível 4 com um cavalo', g: [140] },
         { id: 'cem-roubos', t: 'Roubar casa, loja, diligência e trem', g: [178] },
         { id: 'cem-lista', t: 'Conferir a lista completa de requisitos', cap: 7, g: [334], sp: 1 }
+      ]
+    },
+    {
+      id: 'tr', titulo: 'Trapaças', extra: 1,
+      desc: 'Estas trapaças precisam ser achadas antes: compre o jornal, abra a bolsa em Documentos e leia. Para digitar, abra o menu de pausa, vá em Configurações e depois em Trapaças. Cuidado: ligar uma trapaça bloqueia o salvamento e as conquistas. Salve antes e carregue esse save para voltar ao normal. As outras trapaças, cerca de 20, funcionam desde o começo. Não contam no progresso geral.',
+      itens: [
+        { id: 'tr-jornais', opt: 1, t: 'Onde comprar os jornais', d: 'Cada jornal é vendido em duas cidades. O guia não mostra onde fica o jornaleiro, por isso os pinos marcam só a cidade.', g: [320], sub: [
+          { id: 'tr-valentine', t: 'Valentine: New Hanover Gazette', pin: [4935, 1880, 'trapaca', 1] },
+          { id: 'tr-annesburg', t: 'Annesburg: New Hanover Gazette', pin: [7360, 1430, 'trapaca', 1] },
+          { id: 'tr-strawberry', t: 'Strawberry: Blackwater Ledger', pin: [3834, 2752, 'trapaca', 1] },
+          { id: 'tr-blackwater', t: 'Blackwater: Blackwater Ledger', cap: 7, d: 'O Arthur é procurado lá. Use Strawberry até o epílogo.', pin: [4570, 3420, 'trapaca', 1] },
+          { id: 'tr-saintdenis', t: 'Saint Denis: Saint Denis Times', pin: [7120, 3335, 'trapaca', 1] },
+          { id: 'tr-rhodes', t: 'Rhodes: Saint Denis Times', pin: [6168, 3415, 'trapaca', 1] }
+        ] },
+        { id: 'tr-honra0', r: ['pp'], t: '"Balance. All is balance"', d: 'Deixa a honra no meio. New Hanover Gazette nº 27, à venda desde o começo do Capítulo 2.', g: [320] },
+        { id: 'tr-simples', r: ['pp'], t: '"A simple life, a beautiful death"', d: 'Dá as armas simples. No mesmo jornal: New Hanover Gazette nº 27.', g: [320] },
+        { id: 'tr-silencio', r: ['pp'], t: '"Death is silence"', d: 'Dá as armas silenciosas, como arco e facas. New Hanover Gazette nº 27.', g: [320] },
+        { id: 'tr-municao', r: ['pp'], t: '"Abundance is the dullest desire"', d: 'Munição infinita. New Hanover Gazette nº 27.', g: [320] },
+        { id: 'tr-pesadas', r: ['pp'], cap: 3, t: '"Greed is American virtue"', d: 'Dá as armas pesadas. Blackwater Ledger nº 65 ou Saint Denis Times nº 46, depois de "Magicians for Sport".', g: [320] },
+        { id: 'tr-mapa', r: ['pp', 'pg'], cap: 4, t: '"You long for sight but see nothing"', d: 'Revela o mapa inteiro. Blackwater Ledger nº 66, New Hanover Gazette nº 31 ou Saint Denis Times nº 47, depois de "The Joys of Civilization".', g: [320] },
+        { id: 'tr-honra', r: ['pp', 'pg'], cap: 4, t: '"Virtue unearned is not virtue"', d: 'Honra no máximo. Blackwater Ledger nº 67 ou Saint Denis Times nº 48, depois de "Urban Pleasures".', g: [320] },
+        { id: 'tr-fortalece', r: ['pp', 'pg'], cap: 5, t: '"You seek more than the world offers"', d: 'Reforça vida, fôlego e Dead Eye. Blackwater Ledger nº 68, depois de "Dear Uncle Tacitus". Outro site diz Saint Denis Times nº 52, no Capítulo 6.', g: [320] },
+        { id: 'tr-folego', r: ['pp', 'pg'], cap: 5, t: '"The lucky be strong evermore"', d: 'Fôlego infinito para você e o cavalo. Blackwater Ledger nº 68 ou Saint Denis Times nº 49, depois de "Dear Uncle Tacitus".', g: [320] },
+        { id: 'tr-guerra', r: ['pp', 'pg'], cap: 7, t: '"You are a beast built for war"', d: 'Dá um cavalo de guerra. Blackwater Ledger nº 72 ou Saint Denis Times nº 53, depois de "The Wheel".', g: [320] },
+        { id: 'tr-circo', r: ['pp', 'pg'], cap: 7, t: '"Would you be happier as a clown?"', d: 'Dá a carroça de circo. Blackwater Ledger nº 73 ou Saint Denis Times nº 54, depois de "The Landowning Classes".', g: [320] },
+        { id: 'tr-receitas', r: ['pp'], opt: 1, t: '"Eat of knowledge"', d: 'Ensina todas as receitas de uma vez. Funciona desde o começo, sem jornal, mas também bloqueia o salvamento.' }
       ]
     },
     {
