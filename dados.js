@@ -26,6 +26,7 @@ window.RDR2 = {
     I: { id: 'dAQg-ZI5Gl0', nome: 'Revólver do Otis' },
     J: { id: 'a51xucCEoV0', nome: '3 amuletos' },
     K: { id: 'ov5y7l_L5I8', nome: 'Árabe rajado' },
+    L: { id: 'sk4IxFOMMxQ', nome: 'Flecha de caça pequena' },
     R: { url: 'https://www.instagram.com/reel/DfYMZJMO3SD/', nome: 'Reel 6 barras' },
     S: { url: 'https://www.instagram.com/reel/DeVLwlVOste/', nome: 'Reel Shady Belle' },
     T: { url: 'https://www.instagram.com/reel/DfzovOHq94j/', nome: 'Reel montanha' },
@@ -235,9 +236,9 @@ window.RDR2 = {
         ] },
         { id: 'cobra', t: 'Salvar o homem picado por cobra', d: 'Evento aleatório. Dias depois ele aparece na cidade e paga um item no armeiro.', g: [225], v: [['C', 739]] },
         { id: 'flechas', t: 'Flechas especiais', g: [321], v: [['D', 1022]], sub: [
-          { id: 'fl-padrao', t: 'Fabricar: caça pequena, melhorada e incendiária', d: 'Pelo guia, você já recebe essas três receitas no início do capítulo.', v: [['D', 1088]] },
-          { id: 'fl-veneno', t: 'Receita da flecha envenenada', d: 'Baú ao lado da casa na colina, perto da Estação Bacchus.', pin: [5740, 1100, 'arma'], g: [251], v: [['D', 1148]] },
-          { id: 'fl-dinamite', t: 'Receita da flecha de dinamite', d: 'Baú na base da pontezinha, ao sul da Reserva Wapiti.', pin: [5511, 839, 'arma'], g: [243], v: [['D', 1072]] }
+          { id: 'fl-padrao', t: 'Fabricar: caça pequena, melhorada e incendiária', d: 'Pelo guia, você já recebe essas três receitas no início do capítulo. A de caça pequena usa 1 flecha, 1 cartucho comum de escopeta e 1 pena de voo, que vem de patos, gansos e garças nas margens dos rios. Fabrique pela bolsa, em Ferramentas de criação.', g: [321], v: [['D', 1088], ['L', 47]] },
+          { id: 'fl-veneno', t: 'Receita da flecha envenenada', d: 'Baú logo fora da Mysterious Hill Home, a nordeste da Estação Bacchus. O receptador também vende desde o Capítulo 2.', pin: [5727, 1085, 'receita'], g: [251, 321], v: [['D', 1148]] },
+          { id: 'fl-dinamite', t: 'Receita da flecha de dinamite', d: 'Baú na base da pontezinha, ao sul da Reserva Wapiti. O receptador vende depois de "A Short Walk in a Pretty Town".', pin: [5511, 839, 'receita'], g: [243, 321], v: [['D', 1072]] }
         ] },
         { id: 'calloway', t: 'Truque: revólver do Calloway', opt: 1, d: 'Só funciona logo após a primeira cena com o Levin no saloon. Veja o vídeo antes de começar a missão dos pistoleiros.', v: [['E', 847]] },
         { id: 'hosearifle', t: 'Truque: rifle Rolling Block do Hosea', opt: 1, d: 'Durante a missão do urso, com dinamite. Custa um pouco de honra.', v: [['E', 1187]] }
@@ -305,21 +306,19 @@ window.RDR2 = {
     },
     {
       id: 'rc', titulo: 'Receitas para fabricar',
-      desc: 'Cada panfleto ensina uma receita. No mapa ele sai de graça; o receptador também vende, a partir da missão indicada. As outras receitas o Arthur já ganha no começo do Capítulo 2. Lista completa nas páginas 319 a 321 do guia.',
+      desc: 'Cada panfleto ensina uma receita. No mapa ele sai de graça; o receptador também vende, a partir da missão indicada. As flechas envenenada e de dinamite estão em "Arsenal", em Flechas especiais. As outras receitas o Arthur já ganha no começo do Capítulo 2. Lista completa nas páginas 319 a 321 do guia.',
       itens: [
-        { id: 'rc-flechaveneno', t: 'Flecha envenenada', d: 'No baú logo fora da Mysterious Hill Home, a nordeste da Estação Bacchus. O receptador vende desde o Capítulo 2.', pin: [5727, 1085, 'receita'], g: [251, 321] },
         { id: 'rc-machadinha', t: 'Machadinha teleguiada', d: 'No baú dentro da Flattened Cabin, ao sul de Moonstone Pond. O receptador vende desde o Capítulo 2.', pin: [6108, 1586, 'receita'], g: [251, 321] },
         { id: 'rc-amargo', t: 'Amargo especial', d: 'No baú entre os caixotes espalhados no chão, logo ao sul da represa de Owanjila. O receptador vende desde o Capítulo 2.', pin: [3491, 2912, 'receita'], g: [262, 319] },
         { id: 'rc-fogo', t: 'Garrafa incendiária volátil', d: 'No baú do acampamento abandonado na floresta queimada, a noroeste de Horseshoe Overlook. Receptador: depois de "Pouring Forth Oil".', pin: [4982, 2366, 'receita'], g: [257, 321] },
-        { id: 'rc-estimulante', t: 'Estimulante especial para cavalo', d: 'No baú debaixo da mesa, na casa mais ao sul do povoado queimado, a sudoeste de Horseshoe Overlook. Receptador: depois de "Pouring Forth Oil".', pin: [4920, 2562, 'receita'], g: [257, 319] },
-        { id: 'rc-remedio', t: 'Remédio especial para cavalo', d: 'No baú do canto sudeste do Forte Brennand, a sudoeste de Van Horn. Receptador: depois de "Pouring Forth Oil".', pin: [7017, 2240, 'receita'], g: [258, 321] },
+        { id: 'rc-estimulante', t: 'Estimulante equino especial', d: 'Em Limpany, no cofre debaixo da mesa da delegacia queimada, a sudoeste de Horseshoe Overlook. É o mesmo cofre da barra de ouro. Receptador: depois de "Pouring Forth Oil".', pin: [4920, 2562, 'receita'], g: [257, 319] },
+        { id: 'rc-remedio', t: 'Remédio equino especial', d: 'No baú do canto sudeste do Forte Brennand, a sudoeste de Van Horn. Receptador: depois de "Pouring Forth Oil".', pin: [7017, 2240, 'receita'], g: [258, 321] },
         { id: 'rc-chumbo', t: 'Chumbo incendiário de escopeta', d: 'Debaixo de uma tábua do piso da cabana em ruínas de Copperhead Landing. Receptador: depois de "Pouring Forth Oil".', pin: [7329, 2636, 'receita'], g: [260, 321] },
         { id: 'rc-faca', t: 'Faca de arremesso envenenada', d: 'Debaixo de uma tábua do piso do barraco comprido, no nordeste de Saint Denis. Receptador: depois de "Pouring Forth Oil".', pin: [7263, 3204, 'receita'], g: [267, 321] },
         { id: 'rc-cura', t: 'Cura de vida especial', d: 'No baú do andaime da Face in the Cliff, ao norte de Moonstone Pond. Também é recompensa de "No Good Deed". Receptador: depois de "American Distillation".', pin: [6118, 1481, 'receita'], g: [251, 319] },
         { id: 'rc-dinamite', t: 'Dinamite volátil', d: 'Em Hani\'s Bethel, no baú debaixo da carroça quebrada, logo ao norte do laguinho. Receptador: depois de "American Distillation".', pin: [6273, 1842, 'receita'], g: [251, 321] },
         { id: 'rc-oleo', t: 'Óleo de cobra especial', d: 'Debaixo de uma tábua do piso do barraquinho junto à ferrovia, no lado leste de Eris Field. Receptador: depois de "American Distillation".', pin: [6267, 2806, 'receita'], g: [258, 319] },
-        { id: 'rc-reanimador', t: 'Reanimador especial para cavalo', d: 'Dentro de um toco de árvore a leste de Mattock Pond, no meio do caminho até o Rancho Hill Haven. Receptador: depois de "American Distillation".', pin: [6171, 3128, 'receita'], g: [265, 319] },
-        { id: 'rc-flechadinamite', t: 'Flecha de dinamite', d: 'No baú ao pé da pontezinha de madeira, no extremo sul da Reserva Wapiti. Receptador: depois de "A Short Walk in a Pretty Town".', pin: [5511, 839, 'receita'], g: [243, 321] },
+        { id: 'rc-reanimador', t: 'Reanimador equino especial', d: 'Dentro de um toco de árvore a leste de Mattock Pond, no meio do caminho até o Rancho Hill Haven. Receptador: depois de "American Distillation".', pin: [6171, 3128, 'receita'], g: [265, 319] },
         { id: 'rc-tonico', t: 'Tônico milagroso especial', d: 'No baú ao lado da barraca manchada de sangue, no platô rochoso a noroeste do Monte Shann, perto da crista. Receptador: depois de "A Short Walk in a Pretty Town".', pin: [3488, 2163, 'receita'], g: [255, 319] },
         { id: 'rc-balote', t: 'Balote explosivo de escopeta', cap: 7, d: 'No baú logo fora da casa queimada do alquimista, junto à ferrovia entre Gaptooth Ridge e Cholla Springs. Fica em New Austin, onde o Arthur não pode ir. Antes do epílogo, compre no receptador depois de "A Short Walk in a Pretty Town".', pin: [1379, 4328, 'receita'], g: [269, 321] }
       ]

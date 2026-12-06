@@ -161,7 +161,6 @@ estabulo
 abalone
 joias
 rumbarril
-rc-flechaveneno
 rc-machadinha
 rc-amargo
 rc-fogo
@@ -173,7 +172,6 @@ rc-cura
 rc-dinamite
 rc-oleo
 rc-reanimador
-rc-flechadinamite
 rc-tonico
 rc-balote
 lg-lobo
