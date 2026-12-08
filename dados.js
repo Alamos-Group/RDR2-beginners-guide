@@ -31,7 +31,8 @@ window.RDR2 = {
     S: { url: 'https://www.instagram.com/reel/DeVLwlVOste/', nome: 'Reel Shady Belle' },
     T: { url: 'https://www.instagram.com/reel/DfzovOHq94j/', nome: 'Reel montanha' },
     U: { url: 'https://www.instagram.com/reel/DfIRTBrTaLd/', nome: 'Reel Elemental' },
-    W: { url: 'https://www.instagram.com/reel/DeE7Thihmyu/', nome: 'Reel Andaluz' }
+    W: { url: 'https://www.instagram.com/reel/DeE7Thihmyu/', nome: 'Reel Andaluz' },
+    X: { url: 'https://www.instagram.com/reel/DfJT_UQzuBm/', nome: 'Reel High Stakes' }
   },
 
   /* sites consultados; use a chave no campo r do item */
@@ -159,7 +160,7 @@ window.RDR2 = {
           { id: 'otis2', t: 'Metade na cabana do extremo oeste', d: 'Na gaveta da mesa de cabeceira. A moradora e os cães atacam.', pin: [3283, 1567, 'mapa'], v: [['I', 15]] },
           { id: 'otis3', t: 'Caverna em Rattlesnake Hollow', d: 'No baú, logo na entrada.', cap: 7, pin: [1890, 4062, 'mapa'], v: [['I', 94]] }
         ] },
-        { id: 'alto', r: ['bx', 'gb'], t: 'High Stakes: 3 barras de ouro', cap: 3, rota: { n: 'High Stakes', c: '#9b1b18' }, g: [197], sub: [
+        { id: 'alto', r: ['bx', 'gb'], t: 'High Stakes: 3 barras de ouro', v: [['X']], cap: 3, rota: { n: 'High Stakes', c: '#9b1b18' }, g: [197], sub: [
           { id: 'alto1', t: 'Pegar o mapa do homem com binóculo', d: 'Encontro aleatório: ele pode aparecer em qualquer um destes 11 pontos. Derrube ou lace o homem rápido, antes que ele fuja.', varios: [[4231, 2232], [4158, 2226], [4231, 2343], [4320, 2154], [3945, 2537], [4382, 2737], [4713, 2315], [5223, 2149], [5324, 2593], [5755, 2499], [5811, 2015]] },
           { id: 'alto2', t: 'Atrás da cachoeira Cumberland Falls', pin: [4392, 2129, 'mapa'] },
           { id: 'alto3', t: 'Tronco sobre o gelo em Barrow Lagoon', pin: [4444, 1218, 'mapa'] },
