@@ -93,6 +93,7 @@ RDR2.fotos = {
   'lg-coiote': ["a-coyote"],
   'lg-castor': ["a-beaver"],
   'lg-javali': ["a-boar"],
+  'tal-javali': ["a-boar"],
   'lg-alce': ["a-moose"],
   'lg-pantera': ["a-panther"],
   'lg-jacare': ["a-alligator"],

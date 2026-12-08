@@ -32,7 +32,8 @@ window.RDR2 = {
     T: { url: 'https://www.instagram.com/reel/DfzovOHq94j/', nome: 'Reel montanha' },
     U: { url: 'https://www.instagram.com/reel/DfIRTBrTaLd/', nome: 'Reel Elemental' },
     W: { url: 'https://www.instagram.com/reel/DeE7Thihmyu/', nome: 'Reel Andaluz' },
-    X: { url: 'https://www.instagram.com/reel/DfJT_UQzuBm/', nome: 'Reel High Stakes' }
+    X: { url: 'https://www.instagram.com/reel/DfJT_UQzuBm/', nome: 'Reel High Stakes' },
+    M: { id: '-iTp0-MyL90', nome: 'Talismã Presa de Javali' }
   },
 
   /* sites consultados; use a chave no campo r do item */
@@ -335,13 +336,18 @@ window.RDR2 = {
         { id: 'lg-raposa', t: 'Raposa', d: 'Olhos de Águia duram 5 segundos a mais.', pin: [6171, 3231, 'caca'] },
         { id: 'lg-coiote', t: 'Coiote', d: 'Mais experiência de Olhos da Morte.', pin: [5773, 2846, 'caca'] },
         { id: 'lg-castor', t: 'Castor', d: 'Armas se desgastam mais devagar.', pin: [6995, 1998, 'caca'] },
-        { id: 'lg-javali', t: 'Javali', d: 'Núcleos do cavalo caem mais devagar.', pin: [6948, 2664, 'caca'] },
+        { id: 'lg-javali', t: 'Javali', d: 'A presa vira o Talismã Presa de Javali, no fim desta lista.', pin: [6948, 2664, 'caca'], v: [['M', 5]] },
         { id: 'lg-alce', t: 'Alce', d: 'Mais experiência de vida.', pin: [7286, 793, 'caca'] },
         { id: 'lg-pantera', t: 'Pantera Giaguaro', d: 'Só depois do desafio Mestre Caçador 9.', pin: [6460, 3915, 'caca'] },
         { id: 'lg-jacare', t: 'Jacaré', d: 'Aparece em uma missão da história.', cap: 4, pin: [6755, 2988, 'caca'] },
         { id: 'lg-tatanka', t: 'Bisão Tatanka', d: 'Menos dano em luta corpo a corpo.', cap: 7, pin: [3791, 4446, 'caca'] },
         { id: 'lg-antilocapra', t: 'Antilocapra', d: 'Carcaças no cavalo deixam de apodrecer.', cap: 7, pin: [2312, 5124, 'caca'], v: [['F', 1401]] },
-        { id: 'lg-sucuarana', t: 'Suçuarana', d: 'Mais experiência de fôlego.', cap: 7, pin: [751, 4688, 'caca'] }
+        { id: 'lg-sucuarana', t: 'Suçuarana', d: 'Mais experiência de fôlego.', cap: 7, pin: [751, 4688, 'caca'] },
+        { id: 'tal-javali', t: 'Talismã Presa de Javali', d: 'Os núcleos de vida e de fôlego do cavalo caem 10% mais devagar. Junte a presa do Javali lendário e os dois materiais abaixo, em qualquer ordem.', g: [313], v: [['M', 0]], sub: [
+          { id: 'tal-javali-brinco', t: 'Brinco de ouro em Lakay', d: 'Na mesa da casa do sul da vila. Nem sempre está lá; brincos de ouro também aparecem ao saquear.', pin: [6862, 3035, 'caca'], v: [['M', 15]] },
+          { id: 'tal-javali-cobalto', t: 'Madeira petrificada de cobalto', d: 'No baú da carroça sob a rocha, a noroeste do Lago Isabella. Tem dinheiro junto.', pin: [3719, 1048, 'caca'], g: [248, 313], v: [['M', 30]] },
+          { id: 'tal-javali-criar', t: 'Criar o talismã no receptador', d: 'Com a presa e os dois materiais, escolha "Criar" em qualquer receptador.', v: [['M', 38]] }
+        ] }
       ]
     },
     {

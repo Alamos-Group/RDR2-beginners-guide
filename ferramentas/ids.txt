@@ -188,6 +188,10 @@ lg-jacare
 lg-tatanka
 lg-antilocapra
 lg-sucuarana
+tal-javali
+tal-javali-brinco
+tal-javali-cobalto
+tal-javali-criar
 x-mary
 x-oleo
 x-arcadia
