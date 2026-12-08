@@ -84,11 +84,11 @@ window.RDR2 = {
       id: 's1', titulo: 'Destravar o básico',
       desc: 'Missões da história que liberam sistemas importantes. O fluxograma completo do capítulo está na página 38 do guia.',
       itens: [
-        { id: 'urso', t: 'Perseguido por um ego ferido (Hosea)', d: 'Libera os estábulos, a troca de sela e a caça ao Cervo Lendário.', g: [46, 38], v: [['D', 425]] },
+        { id: 'urso', t: 'Procurado por um ego ferido (Hosea)', d: 'Libera os estábulos, a troca de sela e a caça ao Cervo Lendário.', g: [46, 38], v: [['D', 425]] },
         { id: 'strauss', t: 'Agiotagem e outros pecados I e II (Strauss)', d: 'Libera o livro de contas, onde você compra as melhorias do acampamento.', g: [45, 143], v: [['D', 268]] },
-        { id: 'espinhas', t: 'The Spines of America (Hosea)', d: 'Libera o receptador de carroças no Rancho Emerald.', g: [49], pin: [6232, 2245, 'loja'] },
+        { id: 'espinhas', t: 'O sustento da América (Hosea)', d: 'Libera o receptador de carroças no Rancho Emerald.', g: [49], pin: [6232, 2245, 'loja'] },
         { id: 'vapor4', t: 'A todo vapor IV (John)', d: 'Permite marcar o ponto exato do tiro nos Olhos da Morte. Ajuda muito na caça.', g: [50], v: [['F', 520]] },
-        { id: 'pesca', t: 'A Fisher of Men (Abigail)', d: 'Libera a pesca e os desafios de sobrevivente.', g: [52, 163] },
+        { id: 'pesca', t: 'Aprendendo a pescar (Abigail)', d: 'Libera a pesca e os desafios de sobrevivente.', g: [52, 163] },
         { id: 'coldre', seq: 1, t: 'Coldre duplo sem soltar o Micah', d: 'Dá para usar duas armas curtas antes da missão do Micah.', g: [173, 314], v: [['A', 670], ['D', 933], ['C', 699]], sub: [
           { id: 'coldre1', t: 'Esfolar 3 veados (Mestre Caçador 1)', d: 'Um deles você já esfolou no Capítulo 1.' },
           { id: 'coldre2', t: 'Comprar o coldre no armadilheiro perto da Estação Riggs', d: 'Criação > Equipamento reforçado > Mestre Caçador. Custa $18.', pin: [4426, 2851, 'loja'], v: [['A', 724]] }
@@ -104,8 +104,8 @@ window.RDR2 = {
           { id: 'dx-antipragas', t: 'Carabina antipragas', g: [294] },
           { id: 'dx-pump', t: 'Escopeta pump-action', g: [296] }
         ] },
-        { id: 'dx-cavalo', atr: ['puroSangue'], r: ['de'], t: 'Puro-sangue preto malhado grátis', d: 'Em qualquer estábulo, depois de "Perseguido por um ego ferido". Vem com a sela Nuevo Paraiso.', pin: [4901, 1860, 'deluxe'] },
-        { id: 'dx-banco', r: ['hl'], t: 'Assalto ao banco de Rhodes', cap: 4, perde: 1, d: 'Missão "High and Low Finance". Fale com o Charles no acampamento antes de fazer "American Fathers II". Se perder, dá para jogar depois pelo menu de pausa.', pin: [6165, 3420, 'deluxe', 1], g: [183] },
+        { id: 'dx-cavalo', atr: ['puroSangue'], r: ['de'], t: 'Puro-sangue preto malhado grátis', d: 'Em qualquer estábulo, depois de "Procurado por um ego ferido". Vem com a sela Nuevo Paraiso.', pin: [4901, 1860, 'deluxe'] },
+        { id: 'dx-banco', r: ['hl'], t: 'Assalto ao banco de Rhodes', cap: 4, perde: 1, d: 'Missão "Altos e baixos financeiros". Fale com o Charles no acampamento antes de fazer "Pais americanos II". Se perder, dá para jogar depois pelo menu de pausa.', pin: [6165, 3420, 'deluxe', 1], g: [183] },
         { id: 'dx-twin', t: 'Esconderijo da gangue Del Lobo', cap: 7, d: 'Em Twin Rocks, a noroeste de Armadillo. Elimine todos e pegue o dinheiro guardado.', pin: [2219, 4033, 'deluxe'], g: [218] },
         { id: 'dx-bonus', r: ['de'], opt: 1, t: 'Bônus que já vêm ligados', d: 'Núcleos reforçados, mais dinheiro em assaltos com a gangue e na venda de caça, e desconto nas melhorias do acampamento.' },
         { id: 'dx-traje', r: ['de'], t: 'Traje Pistoleiro de Nuevo Paraiso', d: 'No baú ao pé da cama do Arthur, no acampamento. É só visual.' },
@@ -133,7 +133,7 @@ window.RDR2 = {
           { id: 'jack3', t: 'Cotorra Springs', d: 'No monte de pedras do meio, perto dos gêiseres.', pin: [5286, 1075, 'mapa', 1] },
           { id: 'jack4', t: "Ilhota em O'Creagh's Run", d: 'Nade até ela e procure embaixo de uma pedra.', pin: [6372, 1372, 'mapa', 1] }
         ] },
-        { id: 'marcos', r: ['lr', 'bx', 'gb'], t: 'Landmarks of Riches: 6 barras de ouro', d: 'É o tesouro do reel e o que mais paga.', rota: { n: 'Landmarks', c: '#2d6a3e' }, v: [['R']], sub: [
+        { id: 'marcos', r: ['lr', 'bx', 'gb'], t: 'Marcos da Riqueza: 6 barras de ouro', d: 'É o tesouro do reel e o que mais paga. Em inglês, Landmarks of Riches.', rota: { n: 'Marcos', c: '#2d6a3e' }, v: [['R']], sub: [
           { id: 'marcos1', t: 'Obelisco a oeste de Owanjila', d: 'Examine a placa.', pin: [2980, 2547, 'mapa'] },
           { id: 'marcos2', t: 'Igrejinha perto de Lakay', pin: [6975, 2993, 'mapa'] },
           { id: 'marcos3', t: 'Casa na colina, ao norte da Estação Bacchus', pin: [5726, 1085, 'mapa'] },
@@ -225,7 +225,7 @@ window.RDR2 = {
         { id: 'eremita', t: 'Escopeta rara do eremita', d: 'Salve antes! Ele mata com um tiro, e sem o save você pode perder a arma.', pin: [7433, 1119, 'arma'], g: [229, 253], v: [['E', 222]] },
         { id: 'acaodupla', t: 'Revólver de ação dupla grátis', d: "Lonnie's Shack: espere os homens dormirem e pegue a arma embaixo da cama.", pin: [6387, 2720, 'arma'], g: [180], v: [['E', 573]] },
         { id: 'catfish', t: 'Escopeta de cano duplo (Catfish Jacksons)', opt: 1, d: 'Em cima da lareira. Modelo comum, caso não queira enfrentar o eremita.', pin: [6159, 4146, 'arma'], g: [180], v: [['C', 589]] },
-        { id: 'ferrolho', t: 'Rifle de ferrolho antes da hora', d: 'Na missão "Os últimos serão os primeiros", mate o guarda da esquerda na entrada do cânion antes que ele veja você. Só funciona na primeira vez.', g: [43], v: [['D', 850], ['E', 1092], ['A', 600]] },
+        { id: 'ferrolho', t: 'Rifle de ferrolho antes da hora', d: 'Na missão "Os primeiros serão os últimos", mate o guarda da esquerda na entrada do cânion antes que ele veja você. Só funciona na primeira vez.', g: [43], v: [['D', 850], ['E', 1092], ['A', 600]] },
         { id: 'antipragas', t: 'Carabina antipragas ($72)', d: 'Primeira compra no armeiro: preserva a pele de coelhos, guaxinins e texugos. Na versão Deluxe é grátis.', pin: [4969, 1863, 'loja'], g: [286], v: [['C', 837], ['F', 801]] },
         { id: 'springfield', t: 'Rifle Springfield ($120)', d: 'Para animais grandes. Também no armeiro.', g: [286, 148] },
         { id: 'pistoleiros', t: 'O mais nobre dos homens, e uma mulher', d: "Fale com Theodore Levin no Keane's Saloon, em Valentine. Pegue a arma de cada duelo na hora: depois ela some.", pin: [4995, 1873, 'arma'], g: [192], v: [['E', 645], ['C', 636]], sub: [
@@ -238,7 +238,7 @@ window.RDR2 = {
         { id: 'flechas', t: 'Flechas especiais', g: [321], v: [['D', 1022]], sub: [
           { id: 'fl-padrao', t: 'Fabricar: caça pequena, melhorada e incendiária', d: 'Pelo guia, você já recebe essas três receitas no início do capítulo. A de caça pequena usa 1 flecha, 1 cartucho comum de escopeta e 1 pena de voo, que vem de patos, gansos e garças nas margens dos rios. Fabrique pela bolsa, em Ferramentas de criação.', g: [321], v: [['D', 1088], ['L', 47]] },
           { id: 'fl-veneno', t: 'Receita da flecha envenenada', d: 'Baú logo fora da Mysterious Hill Home, a nordeste da Estação Bacchus. O receptador também vende desde o Capítulo 2.', pin: [5727, 1085, 'receita'], g: [251, 321], v: [['D', 1148]] },
-          { id: 'fl-dinamite', t: 'Receita da flecha de dinamite', d: 'Baú na base da pontezinha, ao sul da Reserva Wapiti. O receptador vende depois de "A Short Walk in a Pretty Town".', pin: [5511, 839, 'receita'], g: [243, 321], v: [['D', 1072]] }
+          { id: 'fl-dinamite', t: 'Receita da flecha de dinamite', d: 'Baú na base da pontezinha, ao sul da Reserva Wapiti. O receptador vende depois de "Um breve passeio em uma bela cidade".', pin: [5511, 839, 'receita'], g: [243, 321], v: [['D', 1072]] }
         ] },
         { id: 'calloway', t: 'Truque: revólver do Calloway', opt: 1, d: 'Só funciona logo após a primeira cena com o Levin no saloon. Veja o vídeo antes de começar a missão dos pistoleiros.', v: [['E', 847]] },
         { id: 'hosearifle', t: 'Truque: rifle Rolling Block do Hosea', opt: 1, d: 'Durante a missão do urso, com dinamite. Custa um pouco de honra.', v: [['E', 1187]] }
@@ -290,7 +290,7 @@ window.RDR2 = {
         { id: 'perlino', atr: ['perlino'], t: 'Andaluz perlino grátis', d: 'Cavalo de guerra, muito corajoso. Fica solto na margem do rio, perto da cachoeira Brandywine Drop. Chegue a pé, devagar, e vá acalmando. Cuidado com as emboscadas dos Murfree na estrada.', pin: [7194, 1003, 'cavalo', 1], v: [['W']] },
         { id: 'foxtrotter', atr: ['mft'], t: 'Missouri Fox Trotter', opt: 1, need: 1, d: 'Rápido e corajoso. Há dois jeitos de pegar agora; basta um.', sub: [
           { id: 'mftmulher', t: 'Opção 1, mais fácil: a mulher do cavalo morto', d: 'Encontro aleatório depois do túnel, perto de Carmody Dell. Salve antes. Do segundo poste, atire nela de longe com um rifle de luneta: o evento recomeça e o cavalo pode voltar vivo. Se voltar morto, repita. Pelo guia, matar a mulher custa 20 de honra. Não dê carona a ela antes.', pin: [5795, 1896, 'cavalo'], g: [224], v: [['H', 16]] },
-          { id: 'mft', t: 'Opção 2, difícil: missão do fotógrafo', d: 'Arcadia para Amadores, parte 3, perto do Rancho Emerald. O autor do vídeo levou 6 tentativas.', pin: [6250, 2040, 'cavalo', 1], g: [186], v: [['G', 331], ['D', 1349], ['C', 388]] }
+          { id: 'mft', t: 'Opção 2, difícil: missão do fotógrafo', d: 'Arcádia para amadores, parte 3, perto do Rancho Emerald. O autor do vídeo levou 6 tentativas.', pin: [6250, 2040, 'cavalo', 1], g: [186], v: [['G', 331], ['D', 1349], ['C', 388]] }
         ] },
         { id: 'estabulo', atr: ['turcomeno'], t: 'Truque: cavalo grátis do estábulo', opt: 1, d: 'Entre no estábulo com uma carroça pequena, atirando, e alimente o cavalo pelo menu até criar vínculo. Salve antes: a polícia vem atrás. O exemplo é o Turcomeno dourado de Saint Denis, que o guia só lista lá a partir do Capítulo 4.', pin: [7049, 3531, 'cavalo'], g: [137], v: [['G', 697]] }
       ]
@@ -310,17 +310,17 @@ window.RDR2 = {
       itens: [
         { id: 'rc-machadinha', t: 'Machadinha teleguiada', d: 'No baú dentro da Flattened Cabin, ao sul de Moonstone Pond. O receptador vende desde o Capítulo 2.', pin: [6108, 1586, 'receita'], g: [251, 321] },
         { id: 'rc-amargo', t: 'Amargo especial', d: 'No baú entre os caixotes espalhados no chão, logo ao sul da represa de Owanjila. O receptador vende desde o Capítulo 2.', pin: [3491, 2912, 'receita'], g: [262, 319] },
-        { id: 'rc-fogo', t: 'Garrafa incendiária volátil', d: 'No baú do acampamento abandonado na floresta queimada, a noroeste de Horseshoe Overlook. Receptador: depois de "Pouring Forth Oil".', pin: [4982, 2366, 'receita'], g: [257, 321] },
-        { id: 'rc-estimulante', t: 'Estimulante equino especial', d: 'Em Limpany, no cofre debaixo da mesa da delegacia queimada, a sudoeste de Horseshoe Overlook. É o mesmo cofre da barra de ouro. Receptador: depois de "Pouring Forth Oil".', pin: [4920, 2562, 'receita'], g: [257, 319] },
-        { id: 'rc-remedio', t: 'Remédio equino especial', d: 'No baú do canto sudeste do Forte Brennand, a sudoeste de Van Horn. Receptador: depois de "Pouring Forth Oil".', pin: [7017, 2240, 'receita'], g: [258, 321] },
-        { id: 'rc-chumbo', t: 'Chumbo incendiário de escopeta', d: 'Debaixo de uma tábua do piso da cabana em ruínas de Copperhead Landing. Receptador: depois de "Pouring Forth Oil".', pin: [7329, 2636, 'receita'], g: [260, 321] },
-        { id: 'rc-faca', t: 'Faca de arremesso envenenada', d: 'Debaixo de uma tábua do piso do barraco comprido, no nordeste de Saint Denis. Receptador: depois de "Pouring Forth Oil".', pin: [7263, 3204, 'receita'], g: [267, 321] },
-        { id: 'rc-cura', t: 'Cura de vida especial', d: 'No baú do andaime da Face in the Cliff, ao norte de Moonstone Pond. Também é recompensa de "No Good Deed". Receptador: depois de "American Distillation".', pin: [6118, 1481, 'receita'], g: [251, 319] },
-        { id: 'rc-dinamite', t: 'Dinamite volátil', d: 'Em Hani\'s Bethel, no baú debaixo da carroça quebrada, logo ao norte do laguinho. Receptador: depois de "American Distillation".', pin: [6273, 1842, 'receita'], g: [251, 321] },
-        { id: 'rc-oleo', t: 'Óleo de cobra especial', d: 'Debaixo de uma tábua do piso do barraquinho junto à ferrovia, no lado leste de Eris Field. Receptador: depois de "American Distillation".', pin: [6267, 2806, 'receita'], g: [258, 319] },
-        { id: 'rc-reanimador', t: 'Reanimador equino especial', d: 'Dentro de um toco de árvore a leste de Mattock Pond, no meio do caminho até o Rancho Hill Haven. Receptador: depois de "American Distillation".', pin: [6171, 3128, 'receita'], g: [265, 319] },
-        { id: 'rc-tonico', t: 'Tônico milagroso especial', d: 'No baú ao lado da barraca manchada de sangue, no platô rochoso a noroeste do Monte Shann, perto da crista. Receptador: depois de "A Short Walk in a Pretty Town".', pin: [3488, 2163, 'receita'], g: [255, 319] },
-        { id: 'rc-balote', t: 'Balote explosivo de escopeta', cap: 7, d: 'No baú logo fora da casa queimada do alquimista, junto à ferrovia entre Gaptooth Ridge e Cholla Springs. Fica em New Austin, onde o Arthur não pode ir. Antes do epílogo, compre no receptador depois de "A Short Walk in a Pretty Town".', pin: [1379, 4328, 'receita'], g: [269, 321] }
+        { id: 'rc-fogo', t: 'Garrafa incendiária volátil', d: 'No baú do acampamento abandonado na floresta queimada, a noroeste de Horseshoe Overlook. Receptador: depois de "A todo vapor".', pin: [4982, 2366, 'receita'], g: [257, 321] },
+        { id: 'rc-estimulante', t: 'Estimulante equino especial', d: 'Em Limpany, no cofre debaixo da mesa da delegacia queimada, a sudoeste de Horseshoe Overlook. É o mesmo cofre da barra de ouro. Receptador: depois de "A todo vapor".', pin: [4920, 2562, 'receita'], g: [257, 319] },
+        { id: 'rc-remedio', t: 'Remédio equino especial', d: 'No baú do canto sudeste do Forte Brennand, a sudoeste de Van Horn. Receptador: depois de "A todo vapor".', pin: [7017, 2240, 'receita'], g: [258, 321] },
+        { id: 'rc-chumbo', t: 'Chumbo incendiário de escopeta', d: 'Debaixo de uma tábua do piso da cabana em ruínas de Copperhead Landing. Receptador: depois de "A todo vapor".', pin: [7329, 2636, 'receita'], g: [260, 321] },
+        { id: 'rc-faca', t: 'Faca de arremesso envenenada', d: 'Debaixo de uma tábua do piso do barraco comprido, no nordeste de Saint Denis. Receptador: depois de "A todo vapor".', pin: [7263, 3204, 'receita'], g: [267, 321] },
+        { id: 'rc-cura', t: 'Cura de vida especial', d: 'No baú do andaime da Face in the Cliff, ao norte de Moonstone Pond. Também é recompensa de "Nenhuma boa ação…". Receptador: depois de "Destilação americana".', pin: [6118, 1481, 'receita'], g: [251, 319] },
+        { id: 'rc-dinamite', t: 'Dinamite volátil', d: 'Em Hani\'s Bethel, no baú debaixo da carroça quebrada, logo ao norte do laguinho. Receptador: depois de "Destilação americana".', pin: [6273, 1842, 'receita'], g: [251, 321] },
+        { id: 'rc-oleo', t: 'Óleo de cobra especial', d: 'Debaixo de uma tábua do piso do barraquinho junto à ferrovia, no lado leste de Eris Field. Receptador: depois de "Destilação americana".', pin: [6267, 2806, 'receita'], g: [258, 319] },
+        { id: 'rc-reanimador', t: 'Reanimador equino especial', d: 'Dentro de um toco de árvore a leste de Mattock Pond, no meio do caminho até o Rancho Hill Haven. Receptador: depois de "Destilação americana".', pin: [6171, 3128, 'receita'], g: [265, 319] },
+        { id: 'rc-tonico', t: 'Tônico milagroso especial', d: 'No baú ao lado da barraca manchada de sangue, no platô rochoso a noroeste do Monte Shann, perto da crista. Receptador: depois de "Um breve passeio em uma bela cidade".', pin: [3488, 2163, 'receita'], g: [255, 319] },
+        { id: 'rc-balote', t: 'Balote explosivo de escopeta', cap: 7, d: 'No baú logo fora da casa queimada do alquimista, junto à ferrovia entre Gaptooth Ridge e Cholla Springs. Fica em New Austin, onde o Arthur não pode ir. Antes do epílogo, compre no receptador depois de "Um breve passeio em uma bela cidade".', pin: [1379, 4328, 'receita'], g: [269, 321] }
       ]
     },
     {
@@ -329,7 +329,7 @@ window.RDR2 = {
       itens: [
         { id: 'lg-lobo', t: 'Lobo', d: 'Resistência a álcool em dobro.', pin: [5345, 1012, 'caca'] },
         { id: 'lg-uapiti', t: 'Uapiti', d: 'Mais 10% de dinheiro ao saquear.', pin: [5686, 1206, 'caca'] },
-        { id: 'lg-urso', t: 'Urso', d: 'Núcleo de vida cai mais devagar. Depois da missão "Perseguido por um ego ferido".', pin: [6293, 1183, 'caca'] },
+        { id: 'lg-urso', t: 'Urso', d: 'Núcleo de vida cai mais devagar. Depois da missão "Procurado por um ego ferido".', pin: [6293, 1183, 'caca'] },
         { id: 'lg-bisao', t: 'Bisão branco', d: 'Núcleo de fôlego cai mais devagar. O talismã também usa o fragmento de abalone.', pin: [3847, 1132, 'caca'] },
         { id: 'lg-raposa', t: 'Raposa', d: 'Olhos de Águia duram 5 segundos a mais.', pin: [6171, 3231, 'caca'] },
         { id: 'lg-coiote', t: 'Coiote', d: 'Mais experiência de Olhos da Morte.', pin: [5773, 2846, 'caca'] },
@@ -345,14 +345,14 @@ window.RDR2 = {
     },
     {
       id: 'sx', titulo: 'Missões secundárias do Capítulo 2',
-      desc: 'Os nomes estão em inglês, como no guia, para você achar na página indicada.',
+      desc: 'Os nomes são os do jogo em português.',
       itens: [
-        { id: 'x-mary', t: 'We Loved Once and True', perde: 1, g: [48] },
-        { id: 'x-oleo', t: 'Good, Honest, Snake Oil', perde: 1, d: 'Última chance antes de "That\'s Murfree Country", no Capítulo 5.', g: [48, 87] },
-        { id: 'x-arcadia', t: 'Arcadia para Amadores', d: 'O fotógrafo Albert Mason, em 5 partes.', g: [186] },
-        { id: 'x-circo', t: 'The Smell of the Grease Paint', d: 'Começa no saloon de Van Horn.', g: [186] },
-        { id: 'x-doacao', t: 'Fundraiser', d: 'Em Saint Denis, até o fim do Capítulo 6.', g: [186] },
-        { id: 'x-sonhos', t: 'American Dreams', d: 'Antes, encontre as três cenas de crime.', g: [191] },
+        { id: 'x-mary', t: 'Amamos de verdade uma vez', perde: 1, g: [48] },
+        { id: 'x-oleo', t: 'O bom e honesto óleo de cobra', perde: 1, d: 'Última chance antes de "É uma terra de Murfrees", no Capítulo 5.', g: [48, 87] },
+        { id: 'x-arcadia', t: 'Arcádia para amadores', d: 'O fotógrafo Albert Mason, em 5 partes.', g: [186] },
+        { id: 'x-circo', t: 'O cheiro de tinta a óleo', d: 'Começa no saloon de Van Horn.', g: [186] },
+        { id: 'x-doacao', t: 'Arrecadação de fundos', d: 'Em Saint Denis, até o fim do Capítulo 6.', g: [186] },
+        { id: 'x-sonhos', t: 'Sonhos americanos', d: 'Antes, encontre as três cenas de crime.', g: [191] },
         { id: 'x-noite', t: 'A Fine Night for It', g: [191] }
       ]
     },
@@ -360,53 +360,53 @@ window.RDR2 = {
       id: 'c3', titulo: 'Capítulo 3', cap: 3,
       itens: [
         { id: 'c3h', t: 'Terminar a história do capítulo', g: [54], sp: 1 },
-        { id: 'c3agio', t: 'Money Lending and Other Sins IV', perde: 1, d: 'Fica indisponível depois de "A Short Walk in a Pretty Town".', g: [194] },
-        { id: 'c3amor', t: 'The Course of True Love I a III', g: [59] },
-        { id: 'c3circo', t: "He's British, of Course", d: 'Rende material para um amuleto de fôlego.', g: [187] },
-        { id: 'c3bem', t: 'No Good Deed', g: [187] },
-        { id: 'c3hist', t: 'The Iniquities of History', g: [187] },
+        { id: 'c3agio', t: 'Agiotagem e outros pecados IV', perde: 1, d: 'Fica indisponível depois de "Um breve passeio em uma bela cidade".', g: [194] },
+        { id: 'c3amor', t: 'A rota do verdadeiro amor I a III', g: [59] },
+        { id: 'c3circo', t: "Só podia ser britânico", d: 'Rende material para um amuleto de fôlego.', g: [187] },
+        { id: 'c3bem', t: 'Nenhuma boa ação…', g: [187] },
+        { id: 'c3hist', t: 'As iniquidades da história', g: [187] },
         { id: 'c3peixe', t: 'Peixes lendários', d: 'A busca começa neste capítulo.', g: [164] },
-        { id: 'c3turco', atr: ['turcomeno'], t: 'Turcomeno baio escuro grátis', perde: 1, d: 'Só durante a missão "Bife a Cavalo" (Horse Flesh for Dinner). No fim dela, já no receptador, alimente o cavalo pelo menu até criar vínculo. Depois volte lá para buscar.', pin: [5712, 3067, 'cavalo'], g: [62], v: [['G', 573]] },
-        { id: 'c3cavalo', t: 'Receptador de cavalos', d: 'Liberado em "Bife a Cavalo" (Horse Flesh for Dinner).', g: [62] }
+        { id: 'c3turco', atr: ['turcomeno'], t: 'Turcomeno baio escuro grátis', perde: 1, d: 'Só durante a missão "Bife a cavalo". No fim dela, já no receptador, alimente o cavalo pelo menu até criar vínculo. Depois volte lá para buscar.', pin: [5712, 3067, 'cavalo'], g: [62], v: [['G', 573]] },
+        { id: 'c3cavalo', t: 'Receptador de cavalos', d: 'Liberado em "Bife a cavalo".', g: [62] }
       ]
     },
     {
       id: 'c4', titulo: 'Capítulo 4', cap: 4,
       itens: [
-        { id: 'c4h', t: 'Terminar a história do capítulo', d: 'Antes da última missão, "Banking, the Old American Art", resolva as pendências.', g: [72], sp: 1 },
-        { id: 'c4irma', t: 'Help a Brother Out e Brothers and Sisters, One and All', perde: 1, d: 'Última chance neste capítulo. Libera outra missão no Capítulo 6.', g: [76] },
-        { id: 'c4pai', t: 'Fatherhood and Other Dreams', perde: 1, d: 'Última chance neste capítulo.', g: [77] },
+        { id: 'c4h', t: 'Terminar a história do capítulo', d: 'Antes da última missão, "Investimentos, a velha arte americana", resolva as pendências.', g: [72], sp: 1 },
+        { id: 'c4irma', t: 'Ajudando um irmão e Irmãos e irmãs, sem exceção', perde: 1, d: 'Última chance neste capítulo. Libera outra missão no Capítulo 6.', g: [76] },
+        { id: 'c4pai', t: 'Paternidade e outros sonhos', perde: 1, d: 'Última chance neste capítulo.', g: [77] },
         { id: 'c4mansao', t: 'Voltar à Mansão Braithwaite: barra de ouro e broche', pin: [5931, 3764, 'ouro'], g: [265], v: [['B', 48]] },
-        { id: 'c4calloway', t: 'The Noblest of Men III e IV: revólver do Calloway', d: 'Depois dos quatro pistoleiros.', g: [193], v: [['E', 757]] },
+        { id: 'c4calloway', t: 'O mais nobre dos homens e uma mulher III e IV: revólver do Calloway', d: 'Depois dos quatro pistoleiros.', g: [193], v: [['E', 757]] },
         { id: 'c4arabe', atr: ['arabePreto', 'turcomeno'], t: 'Árabe preto e Turcomeno à venda', d: 'Estábulo de Saint Denis.', pin: [7049, 3531, 'cavalo'], g: [137] },
         { id: 'c4mft', atr: ['mft'], t: 'Missouri Fox Trotter à venda', d: 'Estábulo de Scarlett Meadows.', pin: [6078, 2592, 'cavalo'], g: [137] },
-        { id: 'c4arte', t: "The Artist's Way", g: [188] },
-        { id: 'c4boy', t: 'A Bright Bouncing Boy', d: 'Rende a lanterna elétrica.', g: [188] },
-        { id: 'c4saber', t: 'The Mercies of Knowledge', g: [188] },
-        { id: 'c4lacos', t: 'The Ties That Bind Us', g: [187] },
-        { id: 'c4ideal', t: 'Idealism and Pragmatism for Beginners', g: [189] },
-        { id: 'c4irmaos', t: 'Oh, Brother', g: [186] },
-        { id: 'c4exot', t: 'Duchesses and Other Animals', d: 'Coleta de plumas e orquídeas.', g: [206] }
+        { id: 'c4arte', t: "Arte e manha", g: [188] },
+        { id: 'c4boy', t: 'Um garoto elétrico', d: 'Rende a lanterna elétrica.', g: [188] },
+        { id: 'c4saber', t: 'As benevolências do conhecimento', g: [188] },
+        { id: 'c4lacos', t: 'Os laços que nos unem', g: [187] },
+        { id: 'c4ideal', t: 'Idealismo e pragmatismo para iniciantes', g: [189] },
+        { id: 'c4irmaos', t: 'Oh, irmão', g: [186] },
+        { id: 'c4exot', t: 'Duquesas e outros animais', d: 'Coleta de plumas e orquídeas.', g: [206] }
       ]
     },
     {
       id: 'c5', titulo: 'Capítulo 5', cap: 5,
       itens: [
         { id: 'c5h', t: 'Terminar a história do capítulo', g: [86], sp: 1 },
-        { id: 'c5rec', t: 'Caçadas a recompensa', perde: 1, d: 'Ficam bloqueadas depois de "That\'s Murfree Country".', g: [184] },
-        { id: 'c5anc', t: 'The Wisdom of the Elders', g: [189] }
+        { id: 'c5rec', t: 'Caçadas a recompensa', perde: 1, d: 'Ficam bloqueadas depois de "É uma terra de Murfrees".', g: [184] },
+        { id: 'c5anc', t: 'A sabedoria dos anciãos', g: [189] }
       ]
     },
     {
       id: 'c6', titulo: 'Capítulo 6', cap: 6, desc: 'É o capítulo com mais missões perdíveis. Faça as secundárias assim que aparecerem.',
       itens: [
         { id: 'c6h', t: 'Terminar a história do capítulo', g: [94], sp: 1 },
-        { id: 'c6abs', t: 'Do Not Seek Absolution I e II', perde: 1, d: 'Exige honra alta.', g: [99] },
-        { id: 'c6anjo', t: 'Of Men and Angels', perde: 1, d: 'Exige "Brothers and Sisters, One and All", do Capítulo 4.', g: [100] },
-        { id: 'c6amor', t: 'The Course of True Love IV e V', perde: 1, g: [100] },
-        { id: 'c6agio', t: 'Money Lending and Other Sins VI e VII', perde: 1, g: [101] },
-        { id: 'c6vet', t: 'The Veteran', d: "No lago O'Creagh's Run.", g: [190] },
-        { id: 'c6buell', atr: ['buell'], t: 'Truque: cavalo Buell', opt: 1, d: 'Depois da primeira missão de "The Veteran", dá para pegar o cavalo dele. Atenção: o vídeo conta o fim dessa missão e fala do epílogo.', pin: [6448, 1319, 'cavalo'], g: [190], v: [['G', 908]] },
+        { id: 'c6abs', t: 'Não busque absolvição I e II', perde: 1, d: 'Exige honra alta.', g: [99] },
+        { id: 'c6anjo', t: 'Sobre homens e anjos', perde: 1, d: 'Exige "Irmãos e irmãs, sem exceção", do Capítulo 4.', g: [100] },
+        { id: 'c6amor', t: 'A rota do verdadeiro amor IV e V', perde: 1, g: [100] },
+        { id: 'c6agio', t: 'Agiotagem e outros pecados VI e VII', perde: 1, g: [101] },
+        { id: 'c6vet', t: 'O veterano', d: "No lago O'Creagh's Run.", g: [190] },
+        { id: 'c6buell', atr: ['buell'], t: 'Truque: cavalo Buell', opt: 1, d: 'Depois da primeira missão de "O veterano", dá para pegar o cavalo dele. Atenção: o vídeo conta o fim dessa missão e fala do epílogo.', pin: [6448, 1319, 'cavalo'], g: [190], v: [['G', 908]] },
         { id: 'c6will', t: "Willard's Rest", g: [181] }
       ]
     },
@@ -415,8 +415,8 @@ window.RDR2 = {
       itens: [
         { id: 'c7a', t: 'Terminar a parte 1', g: [114], sp: 1 },
         { id: 'c7b', t: 'Terminar a parte 2', g: [122], sp: 1 },
-        { id: 'c7inf', t: 'The American Inferno, Burnt Out', g: [191], sp: 1 },
-        { id: 'c7mundo', t: 'A Better World, A New Friend', g: [212], sp: 1 }
+        { id: 'c7inf', t: 'O inferno americano, queimado', g: [191], sp: 1 },
+        { id: 'c7mundo', t: 'Um mundo melhor, um novo amigo', g: [212], sp: 1 }
       ]
     },
     {
@@ -451,13 +451,13 @@ window.RDR2 = {
         { id: 'tr-simples', r: ['pp'], t: '"A simple life, a beautiful death"', d: 'Dá as armas simples. No mesmo jornal: New Hanover Gazette nº 27.', g: [320] },
         { id: 'tr-silencio', r: ['pp'], t: '"Death is silence"', d: 'Dá as armas silenciosas, como arco e facas. New Hanover Gazette nº 27.', g: [320] },
         { id: 'tr-municao', r: ['pp'], t: '"Abundance is the dullest desire"', d: 'Munição infinita. New Hanover Gazette nº 27.', g: [320] },
-        { id: 'tr-pesadas', r: ['pp'], cap: 3, t: '"Greed is American virtue"', d: 'Dá as armas pesadas. Blackwater Ledger nº 65 ou Saint Denis Times nº 46, depois de "Magicians for Sport".', g: [320] },
-        { id: 'tr-mapa', r: ['pp', 'pg'], cap: 4, t: '"You long for sight but see nothing"', d: 'Revela o mapa inteiro. Blackwater Ledger nº 66, New Hanover Gazette nº 31 ou Saint Denis Times nº 47, depois de "The Joys of Civilization".', g: [320] },
-        { id: 'tr-honra', r: ['pp', 'pg'], cap: 4, t: '"Virtue unearned is not virtue"', d: 'Honra no máximo. Blackwater Ledger nº 67 ou Saint Denis Times nº 48, depois de "Urban Pleasures".', g: [320] },
-        { id: 'tr-fortalece', r: ['pp', 'pg'], cap: 5, t: '"You seek more than the world offers"', d: 'Reforça vida, fôlego e Dead Eye. Blackwater Ledger nº 68, depois de "Dear Uncle Tacitus". Outro site diz Saint Denis Times nº 52, no Capítulo 6.', g: [320] },
-        { id: 'tr-folego', r: ['pp', 'pg'], cap: 5, t: '"The lucky be strong evermore"', d: 'Fôlego infinito para você e o cavalo. Blackwater Ledger nº 68 ou Saint Denis Times nº 49, depois de "Dear Uncle Tacitus".', g: [320] },
-        { id: 'tr-guerra', r: ['pp', 'pg'], cap: 7, t: '"You are a beast built for war"', d: 'Dá um cavalo de guerra. Blackwater Ledger nº 72 ou Saint Denis Times nº 53, depois de "The Wheel".', g: [320] },
-        { id: 'tr-circo', r: ['pp', 'pg'], cap: 7, t: '"Would you be happier as a clown?"', d: 'Dá a carroça de circo. Blackwater Ledger nº 73 ou Saint Denis Times nº 54, depois de "The Landowning Classes".', g: [320] },
+        { id: 'tr-pesadas', r: ['pp'], cap: 3, t: '"Greed is American virtue"', d: 'Dá as armas pesadas. Blackwater Ledger nº 65 ou Saint Denis Times nº 46, depois de "Mágicos nas horas vagas".', g: [320] },
+        { id: 'tr-mapa', r: ['pp', 'pg'], cap: 4, t: '"You long for sight but see nothing"', d: 'Revela o mapa inteiro. Blackwater Ledger nº 66, New Hanover Gazette nº 31 ou Saint Denis Times nº 47, depois de "Os prazeres da civilização".', g: [320] },
+        { id: 'tr-honra', r: ['pp', 'pg'], cap: 4, t: '"Virtue unearned is not virtue"', d: 'Honra no máximo. Blackwater Ledger nº 67 ou Saint Denis Times nº 48, depois de "Prazeres urbanos".', g: [320] },
+        { id: 'tr-fortalece', r: ['pp', 'pg'], cap: 5, t: '"You seek more than the world offers"', d: 'Reforça vida, fôlego e Dead Eye. Blackwater Ledger nº 68, depois de "Querido tio Tacitus". Outro site diz Saint Denis Times nº 52, no Capítulo 6.', g: [320] },
+        { id: 'tr-folego', r: ['pp', 'pg'], cap: 5, t: '"The lucky be strong evermore"', d: 'Fôlego infinito para você e o cavalo. Blackwater Ledger nº 68 ou Saint Denis Times nº 49, depois de "Querido tio Tacitus".', g: [320] },
+        { id: 'tr-guerra', r: ['pp', 'pg'], cap: 7, t: '"You are a beast built for war"', d: 'Dá um cavalo de guerra. Blackwater Ledger nº 72 ou Saint Denis Times nº 53, depois de "A vida não para".', g: [320] },
+        { id: 'tr-circo', r: ['pp', 'pg'], cap: 7, t: '"Would you be happier as a clown?"', d: 'Dá a carroça de circo. Blackwater Ledger nº 73 ou Saint Denis Times nº 54, depois de "A classe proprietária".', g: [320] },
         { id: 'tr-receitas', r: ['pp'], opt: 1, t: '"Eat of knowledge"', d: 'Ensina todas as receitas de uma vez. Funciona desde o começo, sem jornal, mas também bloqueia o salvamento.' }
       ]
     },

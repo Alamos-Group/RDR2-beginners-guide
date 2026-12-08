@@ -49,7 +49,7 @@ O usuário pediu que toda modificação suba para o repositório privado `Alamos
 
 ## Pendências
 
-- O livro em português chegou (07/12/2026) e as páginas são idênticas às do PDF: a diferença de páginas é 0. Falta trocar os nomes de missão que estão em inglês pelos do livro.
+- O livro em português chegou (07/12/2026) e as páginas são idênticas às do PDF: a diferença de páginas é 0. Os nomes de missão agora são os do jogo em português (fonte: wiki reddead.fandom.com/pt-br, página "Missões em Redemption II"). Faltam dois, que o usuário pode conferir no livro: "A Fine Night for It" (p. 191) e "Willard's Rest" (p. 181).
 - A joalheria de Rhodes não tem pino, e alguns pinos são aproximados. Corrigir com prints do jogo.
 
 ## Como trabalhar
