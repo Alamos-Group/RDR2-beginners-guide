@@ -250,8 +250,6 @@ window.RDR2 = {
       id: 's6', titulo: 'Amuletos e sela',
       desc: 'Os amuletos funcionam sempre, sem precisar equipar.',
       itens: [
-        { id: 'cervo', t: 'Amuleto Chifre de Cervo', d: 'Cace o Cervo Lendário e fabrique no receptador. Melhora a qualidade das peles: faça antes da bolsa.', pin: [3246, 2366, 'caca'], g: [162, 254, 313], v: [['D', 425], ['A', 436], ['C', 807]] },
-        { id: 'carneiro', t: 'Amuleto Chifre de Carneiro', d: 'Carneiro Lendário perto de Cattail Pond. Dobra a colheita de orégano, tomilho e hortelã.', pin: [4470, 1813, 'caca'], g: [249, 313], v: [['A', 328]] },
         { id: 'gato', r: ['am', 'ft'], t: 'Amuleto Olho de Gato', d: 'Em um cofre na ilha a oeste da Mansão Braithwaite; vá de barco. Tônicos fortificantes duram 20% mais.', pin: [5680, 3825, 'caca', 1], v: [['D', 1221], ['A', 354], ['B', 102]] },
         { id: 'tubarao', r: ['am', 'ft'], t: 'Amuleto Dente de Tubarão', d: 'Cofre nos destroços da praia, no extremo leste depois de Annesburg. Vínculo com o cavalo sobe 10% mais rápido.', pin: [7858, 1379, 'caca'], v: [['D', 1262], ['J', 89]] },
         { id: 'gaviao', t: 'Amuleto Garra de Gavião', d: 'Cofre em um acampamento destruído, junto à cachoeira congelada de Deadboot Creek, a oeste de Colter. Leve casaco. Puxar o arco gasta 30% menos fôlego.', pin: [3794, 714, 'caca'], v: [['J', 20]] },
@@ -299,9 +297,8 @@ window.RDR2 = {
     },
     {
       id: 's9', titulo: 'Passeio por Rhodes',
-      desc: 'O restante do vídeo está no Capítulo 4.',
+      desc: 'O restante do vídeo está no Capítulo 4. O fragmento de abalone foi para "Animais lendários", no Talismã Chifre de Bisão.',
       itens: [
-        { id: 'abalone', t: 'Fragmento de abalone', d: 'Na casa velha dentro da cidade. Serve para criar um talismã.', pin: [6189, 3379, 'item'], g: [265, 313], v: [['B', 9]] },
         { id: 'joias', t: 'Dinheiro e joias no armário', d: 'Casa perto da cidade, segunda porta à direita. O local aparece no mapa do vídeo.', v: [['B', 41]] },
         { id: 'rumbarril', t: 'Rum Envelhecido de Pirata no barril', d: 'No píer atrás da cabana de pesca.', pin: [5791, 3869, 'item'], g: [274], v: [['B', 84]] }
       ]
@@ -327,27 +324,44 @@ window.RDR2 = {
     },
     {
       id: 'sl', titulo: 'Animais lendários',
-      desc: 'Cada um rende material para um amuleto. O Cervo e o Carneiro estão em "Amuletos e sela".', g: [162, 313], v: [],
+      desc: 'Cada um rende uma peça que o receptador transforma em amuleto ou talismã. Os talismãs que pedem outros materiais ficam no fim da lista, com os materiais.', g: [162, 313], v: [],
       itens: [
+        { id: 'cervo', t: 'Cervo', d: 'Amuleto: peles de melhor qualidade. Faça antes da bolsa. A caça é liberada pela missão "Procurado por um ego ferido".', pin: [3246, 2366, 'caca'], g: [162, 254, 313], v: [['D', 425], ['A', 436], ['C', 807]] },
+        { id: 'carneiro', t: 'Carneiro', d: 'Perto de Cattail Pond. Amuleto: dobra a colheita de orégano, tomilho e hortelã.', pin: [4470, 1813, 'caca'], g: [249, 313], v: [['A', 328]] },
         { id: 'lg-lobo', t: 'Lobo', d: 'Resistência a álcool em dobro.', pin: [5345, 1012, 'caca'] },
         { id: 'lg-uapiti', t: 'Uapiti', d: 'Mais 10% de dinheiro ao saquear.', pin: [5686, 1206, 'caca'] },
-        { id: 'lg-urso', t: 'Urso', d: 'Núcleo de vida cai mais devagar. Depois da missão "Procurado por um ego ferido".', pin: [6293, 1183, 'caca'] },
-        { id: 'lg-bisao', t: 'Bisão branco', d: 'Núcleo de fôlego cai mais devagar. O talismã também usa o fragmento de abalone.', pin: [3847, 1132, 'caca'] },
+        { id: 'lg-urso', t: 'Urso', d: 'Depois da missão "Procurado por um ego ferido". A garra vira o Talismã Garra de Urso, no fim desta lista.', pin: [6293, 1183, 'caca'] },
+        { id: 'lg-bisao', t: 'Bisão branco', d: 'O chifre vira o Talismã Chifre de Bisão, no fim desta lista.', pin: [3847, 1132, 'caca'] },
         { id: 'lg-raposa', t: 'Raposa', d: 'Olhos de Águia duram 5 segundos a mais.', pin: [6171, 3231, 'caca'] },
         { id: 'lg-coiote', t: 'Coiote', d: 'Mais experiência de Olhos da Morte.', pin: [5773, 2846, 'caca'] },
         { id: 'lg-castor', t: 'Castor', d: 'Armas se desgastam mais devagar.', pin: [6995, 1998, 'caca'] },
         { id: 'lg-javali', t: 'Javali', d: 'A presa vira o Talismã Presa de Javali, no fim desta lista.', pin: [6948, 2664, 'caca'], v: [['M', 5]] },
         { id: 'lg-alce', t: 'Alce', d: 'Mais experiência de vida.', pin: [7286, 793, 'caca'] },
         { id: 'lg-pantera', t: 'Pantera Giaguaro', d: 'Só depois do desafio Mestre Caçador 9.', pin: [6460, 3915, 'caca'] },
-        { id: 'lg-jacare', t: 'Jacaré', d: 'Aparece em uma missão da história.', cap: 4, pin: [6755, 2988, 'caca'] },
+        { id: 'lg-jacare', t: 'Jacaré', d: 'Aparece em uma missão da história. O dente vira o Talismã Dente de Jacaré, no fim desta lista.', cap: 4, pin: [6755, 2988, 'caca'] },
         { id: 'lg-tatanka', t: 'Bisão Tatanka', d: 'Menos dano em luta corpo a corpo.', cap: 7, pin: [3791, 4446, 'caca'] },
         { id: 'lg-antilocapra', t: 'Antilocapra', d: 'Carcaças no cavalo deixam de apodrecer.', cap: 7, pin: [2312, 5124, 'caca'], v: [['F', 1401]] },
         { id: 'lg-sucuarana', t: 'Suçuarana', d: 'Mais experiência de fôlego.', cap: 7, pin: [751, 4688, 'caca'] },
+        { id: 'tal-urso', t: 'Talismã Garra de Urso', d: 'O núcleo de vida cai 10% mais devagar. Junte a garra do Urso lendário e os dois materiais abaixo, em qualquer ordem.', g: [313], sub: [
+          { id: 'tal-urso-quartzo', t: 'Pedaço de quartzo', d: 'Chega pelo correio depois de enviar o local do primeiro osso de dinossauro (Rumo aos 100%).', g: [208] },
+          { id: 'tal-urso-pulseira', t: 'Pulseira de corrente de prata', d: 'Não tem lugar fixo: aparece ao saquear corpos, gavetas e casas.' },
+          { id: 'tal-urso-criar', t: 'Criar o talismã no receptador', d: 'Com a peça do animal e os dois materiais, escolha "Criar" em qualquer receptador.' }
+        ] },
+        { id: 'tal-bisao', t: 'Talismã Chifre de Bisão', d: 'O núcleo de fôlego cai 10% mais devagar. Junte o chifre do Bisão branco e os dois materiais abaixo, em qualquer ordem.', g: [313], sub: [
+          { id: 'abalone', t: 'Fragmento de abalone em Rhodes', d: 'Na casa velha dentro da cidade, um pouco ao norte da delegacia.', pin: [6189, 3379, 'caca'], g: [265, 313], v: [['B', 9]] },
+          { id: 'tal-bisao-brinco', t: 'Brinco de prata', d: 'Não tem lugar fixo: aparece ao saquear corpos, gavetas e casas.' },
+          { id: 'tal-bisao-criar', t: 'Criar o talismã no receptador', d: 'Com o chifre e os dois materiais, escolha "Criar" em qualquer receptador.' }
+        ] },
         { id: 'tal-javali', t: 'Talismã Presa de Javali', d: 'Os núcleos de vida e de fôlego do cavalo caem 10% mais devagar. Junte a presa do Javali lendário e os dois materiais abaixo, em qualquer ordem.', g: [313], v: [['M', 0]], sub: [
           { id: 'tal-javali-brinco', t: 'Brinco de ouro em Lakay', d: 'Na mesa da casa do sul da vila. Nem sempre está lá; brincos de ouro também aparecem ao saquear.', pin: [6862, 3035, 'caca'], v: [['M', 15]] },
           { id: 'tal-javali-cobalto', t: 'Madeira petrificada de cobalto', d: 'No baú da carroça sob a rocha, a noroeste do Lago Isabella. Tem dinheiro junto.', pin: [3719, 1048, 'caca'], g: [248, 313], v: [['M', 30]] },
           { id: 'tal-javali-criar', t: 'Criar o talismã no receptador', d: 'Com a presa e os dois materiais, escolha "Criar" em qualquer receptador.', v: [['M', 38]] }
-        ] }
+        ] },
+        { id: 'tal-jacare', t: 'Talismã Dente de Jacaré', cap: 4, d: 'O núcleo de Olhos da Morte cai 10% mais devagar. Junte o dente do Jacaré lendário e os dois materiais abaixo, em qualquer ordem.', g: [313], sub: [
+          { id: 'tal-jacare-algemas', t: 'Algemas antigas da Guerra Civil', d: 'Chegam pelo correio ao completar o conjunto de cartas de cigarro "Smoking and Other Hobbies" (Rumo aos 100%).', g: [199] },
+          { id: 'tal-jacare-pulseira', t: 'Pulseira de ouro articulada', d: 'Não tem lugar fixo: aparece ao saquear corpos, gavetas e casas.' },
+          { id: 'tal-jacare-criar', t: 'Criar o talismã no receptador', d: 'Com a peça do animal e os dois materiais, escolha "Criar" em qualquer receptador.' }
+        ] },
       ]
     },
     {
