@@ -49,7 +49,7 @@ O usuário pediu que toda modificação suba para o repositório privado `Alamos
 
 ## Pendências
 
-- O usuário espera o livro em português. Quando chegar: trocar nomes de missão que estão em inglês e acertar a diferença de páginas (há um campo para isso no guia).
+- O livro em português chegou (07/12/2026) e as páginas são idênticas às do PDF: a diferença de páginas é 0. Falta trocar os nomes de missão que estão em inglês pelos do livro.
 - A joalheria de Rhodes não tem pino, e alguns pinos são aproximados. Corrigir com prints do jogo.
 
 ## Como trabalhar
